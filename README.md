@@ -49,6 +49,18 @@ Si la app no abre con doble clic, revisa el archivo `error.log` que aparece en l
 3. Clic derecho sobre el acceso directo → **Propiedades** → **Cambiar icono…** → **Examinar…** → elige `static\icono.ico` de esta carpeta.
 4. En esa misma ventana, en **Ejecutar**, elige **Minimizada**, para que no se vea la ventana negra un instante.
 
+### Que se abra sola al prender el PC (en segundo plano)
+
+Corre esto una vez, desde la carpeta del proyecto:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\crear_inicio.ps1
+```
+
+Eso crea un acceso directo en la carpeta de Inicio de Windows. Cada vez que prendas el PC, la app se abre **minimizada** en la barra de tareas, y la abres con un clic cuando quieras estudiar.
+
+Para quitarlo: `Win + R`, escribe `shell:startup` y borra «Mi centro de estudio».
+
 ---
 
 ## Estructura de carpetas
@@ -64,6 +76,7 @@ mi-centro-estudio/
 ├── estadisticas.py     ← consultas SQL de "Mis estadísticas"
 ├── escritorio.py       ← abre la ventana de escritorio con pywebview
 ├── iniciar.bat         ← doble clic para abrir la app
+├── crear_inicio.ps1    ← hace que la app se abra sola al prender el PC
 ├── requirements.txt    ← librerías que hay que instalar
 ├── templates/
 │   └── index.html      ← la página (Flask la entrega)

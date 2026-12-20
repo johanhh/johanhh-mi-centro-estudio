@@ -8,6 +8,7 @@ Cómo funciona:
      Por dentro usa Edge WebView2, que ya viene con Windows 11.
   3. Cuando cierras la ventana, el programa termina y el servidor también.
 """
+import sys
 import threading
 import traceback
 from pathlib import Path
@@ -35,6 +36,10 @@ def main():
         height=860,
         min_size=(760, 560),
         background_color="#FFFDF9",  # el mismo color de fondo de la app (nada oscuro)
+        # "python escritorio.py --minimizada" abre la app en segundo plano:
+        # queda en la barra de tareas y la abres con un clic cuando quieras.
+        # Lo usa el acceso directo de Inicio de Windows (crear_inicio.ps1).
+        minimized="--minimizada" in sys.argv,
     )
     webview.start()
 
