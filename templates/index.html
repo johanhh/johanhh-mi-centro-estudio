@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi centro de estudio</title>
+<!-- url_for('static', ...) le pide a Flask la ruta correcta de cada archivo de static/ -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='icono.ico') }}">
+</head>
+<body>
+
+<header class="wrap hero">
+  <svg viewBox="0 0 150 150" aria-hidden="true">
+    <rect x="18" y="112" width="112" height="20" rx="6" fill="#f9b8cf" stroke="#3b3553" stroke-width="3"/>
+    <rect x="26" y="93" width="100" height="20" rx="6" fill="#b9e3cd" stroke="#3b3553" stroke-width="3"/>
+    <rect x="14" y="74" width="108" height="20" rx="6" fill="#c9b8f5" stroke="#3b3553" stroke-width="3"/>
+    <path d="M30 80v8M44 100v7M34 118v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="72" y="16" width="6" height="40" rx="2" fill="#f7c948" stroke="#3b3553" stroke-width="2.5" transform="rotate(-12 75 36)"/>
+    <rect x="84" y="12" width="6" height="44" rx="2" fill="#79b8ec" stroke="#3b3553" stroke-width="2.5"/>
+    <rect x="95" y="18" width="6" height="38" rx="2" fill="#7cc6a4" stroke="#3b3553" stroke-width="2.5" transform="rotate(12 98 37)"/>
+    <path d="M62 40h50v28a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10z" fill="#f9c6d8" stroke="#3b3553" stroke-width="3"/>
+    <path d="M112 48c12 0 12 18 0 18" fill="none" stroke="#3b3553" stroke-width="3"/>
+    <circle cx="79" cy="57" r="2.6" fill="#3b3553"/><circle cx="95" cy="57" r="2.6" fill="#3b3553"/>
+    <path d="M83 63q4 4 8 0" fill="none" stroke="#3b3553" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="75" cy="63" r="3" fill="#f48fb1" opacity=".7"/><circle cx="99" cy="63" r="3" fill="#f48fb1" opacity=".7"/>
+    <path d="M18 30l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#f7c948" stroke="#3b3553" stroke-width="2" stroke-linejoin="round"/>
+  </svg>
+  <div>
+    <h1 class="title" aria-label="Mi centro de estudio"><span>M</span><span>I</span> <span>C</span><span>E</span><span>N</span><span>T</span><span>R</span><span>O</span><br><span>D</span><span>E</span> <span>E</span><span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span></h1>
+    <p class="sub">Tu ruta para volverte analista de datos, una página a la vez.</p>
+  </div>
+  <svg viewBox="0 0 150 150" aria-hidden="true">
+    <path d="M40 132h70" stroke="#3b3553" stroke-width="3" stroke-linecap="round"/>
+    <path d="M50 132l6-38h38l6 38z" fill="#b9e3cd" stroke="#3b3553" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="67" cy="112" r="2.6" fill="#3b3553"/><circle cx="83" cy="112" r="2.6" fill="#3b3553"/>
+    <path d="M71 118q4 4 8 0" fill="none" stroke="#3b3553" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M75 94c-4-20-22-28-30-22 6 10 18 18 30 22z" fill="#7cc6a4" stroke="#3b3553" stroke-width="2.5"/>
+    <path d="M75 94c4-24 22-34 32-26-6 12-20 22-32 26z" fill="#7cc6a4" stroke="#3b3553" stroke-width="2.5"/>
+    <path d="M75 94c-2-26 4-42 10-46 4 14 0 32-10 46z" fill="#9bd8b9" stroke="#3b3553" stroke-width="2.5"/>
+    <path d="M118 30c-6-8-18-2-12 8l12 10 12-10c6-10-6-16-12-8z" fill="#f48fb1" stroke="#3b3553" stroke-width="2.5"/>
+    <path d="M30 44l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#b79cf2" stroke="#3b3553" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="128" cy="78" r="4" fill="#79b8ec"/>
+  </svg>
+</header>
+
+<!-- ============ INICIO ============ -->
+<main id="home" class="wrap">
+  <div class="cards">
+    <div class="ic"><span class="lb">Hoy es</span><span class="vl" id="today"></span></div>
+    <div class="ic"><span class="lb">Enfoque de hoy</span><span id="focus"></span></div>
+    <div class="ic"><span class="lb">Motivación</span><span class="vl" id="moti" style="color:var(--pk)"></span></div>
+    <div class="ic prog"><span class="lb">Ruta dominada</span><span class="vl" id="pct">0%</span><div class="bar"><i id="pbar" style="width:0;background:linear-gradient(90deg,#b79cf2,#f48fb1,#f7c948,#7cc6a4,#79b8ec)"></i></div><div class="counts" id="counts"></div></div>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar en temas, comentarios, código y links…" aria-label="Buscar">
+    <span id="msg">Cargando tu cuaderno…</span>
+    <button id="statsbtn" data-go="estadisticas">Mis estadísticas</button>
+  </div>
+  <section id="grid" aria-label="Etapas"></section>
+</main>
+
+<!-- ============ ETAPA (un nivel abierto) ============ -->
+<section id="stage" class="wrap hide" aria-live="polite"></section>
+
+<!-- ============ MIS ESTADÍSTICAS ============ -->
+<section id="stats" class="wrap hide" aria-live="polite"></section>
+
+<!-- ============ ventana para agregar un tema propio ============ -->
+<div id="addf" class="hide">
+  <form id="af">
+    <h3 id="aftitle">Nuevo tema</h3>
+    <input id="an" placeholder="Nombre del tema" aria-label="Nombre del tema" maxlength="80">
+    <div class="row"><button type="button" id="acancel">Cancelar</button><button type="submit">Agregar</button></div>
+  </form>
+</div>
+<div id="toast" role="status"></div>
+
+<!-- El orden importa: primero el resaltador, luego el contenido y al final la lógica. -->
+<script src="{{ url_for('static', filename='vendor/highlight.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/contenido.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

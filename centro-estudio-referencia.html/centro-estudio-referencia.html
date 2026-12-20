@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi centro de estudio</title>
+<meta name="claude:search" content="Cuaderno de estudio personal en estilo planner pastel, con una ruta para aprender análisis de datos: Python, archivos, SQL, pandas, visualización y proyecto de portafolio. Cada etapa se abre como una pestaña con explicaciones, ejemplos de código, preguntas para ponerse a prueba, comentarios propios, bloques de código con colores tipo VS Code y links de videos. Parecido a un study planner colorido o un dashboard de estudio de Notion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fffdf9;--ink:#3b3553;--soft:#7a7493;--line:#e9e3f3;--pk:#ee6f9c;--pu:#9b7be0;--bl:#4fa3e0;--gr:#3fb57a;--or:#f2994a;--ye:#f2c230}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:radial-gradient(#ece6f5 1.2px,transparent 1.2px);background-size:22px 22px;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;font-weight:600}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.hide{display:none!important}
+.tag{display:inline-block;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;padding:5px 16px;border-radius:99px;letter-spacing:.02em}
+.bar{height:12px;border-radius:99px;background:#f1edf8;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;align-items:center;gap:10px;padding:26px 0 8px}
+.hero svg{width:100%;height:auto}
+.title{text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(40px,8vw,78px);line-height:.98;letter-spacing:.03em}
+.title span{display:inline-block;text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,4px 5px 0 rgba(59,53,83,.12)}
+.title span:nth-child(6n+1){color:#b79cf2}.title span:nth-child(6n+2){color:#f48fb1}.title span:nth-child(6n+3){color:#f7c948}.title span:nth-child(6n+4){color:#7cc6a4}.title span:nth-child(6n+5){color:#79b8ec}.title span:nth-child(6n){color:#f6a46a}
+.sub{text-align:center;color:var(--soft);margin:8px auto 0;max-width:46ch;font-weight:600}
+@media(max-width:640px){.hero{grid-template-columns:70px minmax(0,1fr) 70px}}
+</style>
+<header class="wrap hero">
+  <svg viewBox="0 0 150 150" aria-hidden="true">
+    <rect x="18" y="112" width="112" height="20" rx="6" fill="#f9b8cf" stroke="#3b3553" stroke-width="3"/>
+    <rect x="26" y="93" width="100" height="20" rx="6" fill="#b9e3cd" stroke="#3b3553" stroke-width="3"/>
+    <rect x="14" y="74" width="108" height="20" rx="6" fill="#c9b8f5" stroke="#3b3553" stroke-width="3"/>
+    <path d="M30 80v8M44 100v7M34 118v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="72" y="16" width="6" height="40" rx="2" fill="#f7c948" stroke="#3b3553" stroke-width="2.5" transform="rotate(-12 75 36)"/>
+    <rect x="84" y="12" width="6" height="44" rx="2" fill="#79b8ec" stroke="#3b3553" stroke-width="2.5"/>
+    <rect x="95" y="18" width="6" height="38" rx="2" fill="#7cc6a4" stroke="#3b3553" stroke-width="2.5" transform="rotate(12 98 37)"/>
+    <path d="M62 40h50v28a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10z" fill="#f9c6d8" stroke="#3b3553" stroke-width="3"/>
+    <path d="M112 48c12 0 12 18 0 18" fill="none" stroke="#3b3553" stroke-width="3"/>
+    <circle cx="79" cy="57" r="2.6" fill="#3b3553"/><circle cx="95" cy="57" r="2.6" fill="#3b3553"/>
+    <path d="M83 63q4 4 8 0" fill="none" stroke="#3b3553" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="75" cy="63" r="3" fill="#f48fb1" opacity=".7"/><circle cx="99" cy="63" r="3" fill="#f48fb1" opacity=".7"/>
+    <path d="M18 30l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#f7c948" stroke="#3b3553" stroke-width="2" stroke-linejoin="round"/>
+  </svg>
+  <div>
+    <h1 class="title" aria-label="Mi centro de estudio"><span>M</span><span>I</span> <span>C</span><span>E</span><span>N</span><span>T</span><span>R</span><span>O</span><br><span>D</span><span>E</span> <span>E</span><span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span></h1>
+    <p class="sub">Tu ruta para volverte analista de datos, una página a la vez.</p>
+  </div>
+  <svg viewBox="0 0 150 150" aria-hidden="true">
+    <path d="M40 132h70" stroke="#3b3553" stroke-width="3" stroke-linecap="round"/>
+    <path d="M50 132l6-38h38l6 38z" fill="#b9e3cd" stroke="#3b3553" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="67" cy="112" r="2.6" fill="#3b3553"/><circle cx="83" cy="112" r="2.6" fill="#3b3553"/>
+    <path d="M71 118q4 4 8 0" fill="none" stroke="#3b3553" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M75 94c-4-20-22-28-30-22 6 10 18 18 30 22z" fill="#7cc6a4" stroke="#3b3553" stroke-width="2.5"/>
+    <path d="M75 94c4-24 22-34 32-26-6 12-20 22-32 26z" fill="#7cc6a4" stroke="#3b3553" stroke-width="2.5"/>
+    <path d="M75 94c-2-26 4-42 10-46 4 14 0 32-10 46z" fill="#9bd8b9" stroke="#3b3553" stroke-width="2.5"/>
+    <path d="M118 30c-6-8-18-2-12 8l12 10 12-10c6-10-6-16-12-8z" fill="#f48fb1" stroke="#3b3553" stroke-width="2.5"/>
+    <path d="M30 44l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#b79cf2" stroke="#3b3553" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="128" cy="78" r="4" fill="#79b8ec"/>
+  </svg>
+</header>
+
+<!-- ============ INICIO ============ -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:18px 0}
+.ic{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 #f1edf8}
+.ic .lb{font-family:Fredoka,sans-serif;font-weight:600;font-size:14px;color:var(--soft)}
+.ic .vl{font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;line-height:1.15}
+.ic button.vl{all:unset;cursor:pointer;font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;line-height:1.15;color:var(--pk);text-decoration:underline wavy rgba(238,111,156,.4) 2px;text-underline-offset:5px}
+.ic.prog .vl{font-size:40px;color:var(--pu)}
+.counts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;font-weight:700;color:var(--soft)}
+.counts b{color:var(--ink)}
+.search{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+.search input{flex:1 1 260px;min-height:48px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:0 16px;font-size:16px}
+#msg{font-size:14px;color:var(--soft);font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;padding-bottom:40px}
+.sc{background:#fff;border:2.5px solid var(--c);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 var(--s)}
+.sc .head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sc .tag{background:var(--s);color:var(--d)}
+.sc .pc{font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;color:var(--d)}
+.sc .why{margin:0;font-size:15px;color:var(--soft)}
+.sc .bar i{background:var(--c)}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.trow{all:unset;box-sizing:border-box;width:100%;display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:12px;cursor:pointer;min-height:40px;font-size:16px}
+.trow:hover,.trow:focus-visible{background:var(--s)}
+.ck{flex:none;width:22px;height:22px;border-radius:7px;border:2.5px solid #cfc7e0;display:grid;place-items:center;background:#fff}
+.ck.est{border-color:var(--c);background:var(--s)}
+.ck.est::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ck.dom{border-color:var(--c);background:var(--c)}
+.ck.dom::after{content:"";width:9px;height:5px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.trow.dom .tn{text-decoration:line-through;text-decoration-color:var(--c);color:var(--soft)}
+.trow small{margin-left:auto;font-size:12px;color:var(--soft);font-weight:700;flex:none}
+.open{border:0;border-radius:16px;min-height:48px;background:var(--c);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.empty{color:var(--soft);font-size:15px}
+.lv{font-family:Fredoka,sans-serif;font-weight:700;font-size:15px;color:var(--d);letter-spacing:.02em}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px}
+.badge.ok{background:var(--c);color:#fff}.badge.now{background:var(--s);color:var(--d)}.badge.lk{background:#f1edf8;color:var(--soft)}
+.need{margin:0;font-size:14px;font-weight:700;color:var(--d)}
+.sc.locked{border-style:dashed;box-shadow:0 6px 0 #f1edf8;background:#fdfcff}
+.sc.locked .tag,.sc.locked .pc,.sc.locked .lv,.sc.locked .need{filter:grayscale(.7);opacity:.75}
+.sc.locked .trow{cursor:default;color:var(--soft)}.sc.locked .trow:hover{background:none}
+.sc.locked .open{background:#fff;color:var(--d);border:2.5px solid var(--c);text-shadow:none}
+.sc.done{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#b79cf2,#f48fb1,#f7c948,#7cc6a4,#79b8ec) border-box;border-color:transparent}
+.chip{flex:none;font-size:11px;font-weight:800;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.chip.h{background:#e6ebfd;color:#3348a8}.chip.o{background:#f1edf8;color:var(--soft)}.chip.r{background:#fff3c4;color:#7a5c00}
+.trow .chip{margin-left:4px}
+#inst{border:0;border-radius:14px;min-height:46px;padding:0 18px;background:linear-gradient(90deg,#b79cf2,#f48fb1);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px}
+</style>
+<main id="home" class="wrap">
+  <div class="cards">
+    <div class="ic"><span class="lb">Hoy es</span><span class="vl" id="today"></span></div>
+    <div class="ic"><span class="lb">Enfoque de hoy</span><span id="focus"></span></div>
+    <div class="ic"><span class="lb">Motivación</span><span class="vl" id="moti" style="color:var(--pk)"></span></div>
+    <div class="ic prog"><span class="lb">Ruta dominada</span><span class="vl" id="pct">0%</span><div class="bar"><i id="pbar" style="width:0;background:linear-gradient(90deg,#b79cf2,#f48fb1,#f7c948,#7cc6a4,#79b8ec)"></i></div><div class="counts" id="counts"></div></div>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar en temas, comentarios, código y links…" aria-label="Buscar">
+    <span id="msg">Cargando tu cuaderno…</span>
+    <button id="inst" class="hide">Instalar como app</button>
+  </div>
+  <section id="grid" aria-label="Etapas"></section>
+</main>
+
+<!-- ============ ETAPA ============ -->
+<style>
+#stage{padding-bottom:60px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 2px 0;align-items:flex-end;border-bottom:3px solid var(--c)}
+.tabs button{flex:none;border:2.5px solid var(--tc);border-bottom:0;background:var(--ts);color:var(--td);border-radius:16px 16px 0 0;padding:8px 16px;min-height:44px;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px}
+.tabs button[aria-current=true]{background:var(--tc);color:#fff;padding-block:12px}
+.tabs .home{--tc:#cfc7e0;--ts:#fff;--td:var(--ink)}
+.shead{background:var(--s);border:2.5px solid var(--c);border-top:0;border-radius:0 0 24px 24px;padding:22px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.shead h2{font-size:clamp(30px,5vw,44px);color:var(--d)}
+.shead p{margin:6px 0 0;font-weight:600}
+.shead .bar{background:#fff}.shead .bar i{background:var(--c)}
+.shead .pc{font-family:Fredoka,sans-serif;font-weight:700;font-size:15px;color:var(--d);margin-bottom:6px}
+.reto{background:#fff;border:2.5px dashed var(--c);border-radius:18px;padding:12px 14px;font-size:15px}
+.reto h4{font-size:16px;color:var(--d);margin-bottom:4px}
+.reto label{display:flex;gap:10px;align-items:center;margin-top:8px;font-weight:800;cursor:pointer;min-height:36px}
+.reto input{width:22px;height:22px;accent-color:var(--c)}
+@media(max-width:760px){.shead{grid-template-columns:minmax(0,1fr)}}
+.tops{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.tp{background:#fff;border:2.5px solid var(--line);border-radius:22px;box-shadow:0 5px 0 #f1edf8;overflow:hidden}
+.tp.on{border-color:var(--c);box-shadow:0 5px 0 var(--s)}
+.th{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:center;padding:14px 18px;cursor:pointer;min-height:58px}
+.th h3{font-size:21px;flex:1}
+.th small{font-size:13px;color:var(--soft);font-weight:700}
+.th .arr{flex:none;width:30px;height:30px;border-radius:50%;background:var(--s);color:var(--d);display:grid;place-items:center;font-weight:800;transition:transform .2s}
+.tp.on .arr{transform:rotate(90deg)}
+.tb{display:none;padding:0 18px 20px;gap:16px}
+.tp.on .tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.full{grid-column:1/-1}
+@media(max-width:860px){.tp.on .tb{grid-template-columns:minmax(0,1fr)}}
+.pane{border-radius:18px;padding:14px 16px;background:#fcfbff;border:2px solid var(--line)}
+.pane>.tag{margin-bottom:10px}
+.pane p{margin:0}
+.t-ex{background:var(--s);color:var(--d)}
+.t-q{background:#fff3c4;color:#7a5c00}
+.t-cm{background:#fde7ef;color:#b23a68}
+.t-cd{background:#e4f2fc;color:#1d6aa6}
+.t-ln{background:#e2f6ea;color:#1f7a4c}
+.quiz{background:#fffaf0;border-color:#f7dc8a}
+.quiz ul{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{border:2.5px solid var(--line);background:#fff;border-radius:14px;min-height:46px;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.seg button[data-v=pend][aria-pressed=true]{background:#cfc7e0;border-color:#cfc7e0;color:var(--ink)}
+.cmts{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.cm{background:#fff8c9;border-radius:4px 16px 16px 16px;padding:10px 12px;box-shadow:0 3px 0 #f1e39a;position:relative}
+.cm:nth-child(3n+2){background:#fde7ef;box-shadow:0 3px 0 #f6c3d5}
+.cm:nth-child(3n){background:#e4f2fc;box-shadow:0 3px 0 #bfdcf3}
+.cm p{white-space:pre-wrap;overflow-wrap:anywhere;padding-right:28px}
+.cm time{display:block;font-size:12px;color:var(--soft);font-weight:700;margin-top:4px}
+.x{border:0;background:none;color:var(--soft);font-size:20px;min-width:36px;min-height:36px;border-radius:10px}
+.cm .x{position:absolute;top:2px;right:2px}
+.x:hover{background:rgba(0,0,0,.05)}
+.ta{width:100%;min-height:90px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;background:#fff;resize:vertical}
+.btn{border:0;border-radius:14px;min-height:46px;padding:0 18px;background:var(--c);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;margin-top:8px}
+.btn.alt{background:#fff;color:var(--d);border:2px solid var(--c)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;align-items:end}
+.lf input,.fn{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;font-size:16px;width:100%}
+.lf .btn{margin:0}
+@media(max-width:600px){.lf{grid-template-columns:minmax(0,1fr)}}
+.ll{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ll li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 8px 6px 12px}
+.ll a{flex:1;color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.lk{flex:none;font-size:11px;font-weight:800;border-radius:8px;padding:3px 8px;background:#fde7ef;color:#b23a68}
+.lk.w{background:#e4f2fc;color:#1d6aa6}
+.tdel{border:2px solid #f6c3d5;color:#b23a68;background:#fff;border-radius:14px;min-height:44px;font-weight:700}
+.tabs button svg{vertical-align:-3px}
+.th .chip{margin-right:2px}
+@media(max-width:600px){.th small{display:none}}
+.qz{border-color:#f7dc8a;background:#fffdf3}
+.t-ok{background:#e2f6ea;color:#1f7a4c}
+.qstate{font-weight:800;color:var(--soft);margin:8px 0 0!important}.qstate.ok{color:#1f7a4c}.qstate.bad{color:#b23a68}
+.qz p{margin:6px 0}
+.qq{border:2px solid var(--line);border-radius:16px;margin:0 0 12px;padding:10px 14px 12px;background:#fff}
+.qq legend{padding:0 6px;font-weight:600}
+.qq code,.qz code{font:14px "JetBrains Mono",monospace;background:#f3f0fa;border-radius:6px;padding:1px 5px;color:#5b3fb0}
+.qo{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;cursor:pointer;min-height:44px}
+.qo:hover{background:#faf7ff}
+.qo input{width:20px;height:20px;accent-color:var(--c);flex:none}
+.qo.right{background:#e2f6ea;font-weight:700}.qo.wrong{background:#fde7ef;text-decoration:line-through}
+.segnote{margin:8px 2px 0;font-size:14px;font-weight:700;color:#b23a68}
+.segnote:empty{display:none}
+.seg button.lockd{opacity:.5;cursor:not-allowed;border-style:dashed}
+.rnote{margin:8px 0 0;font-size:14px;font-weight:600}
+.mono{font:15px/1.6 "JetBrains Mono",monospace;min-height:140px}
+#retobox .win{margin-top:10px}#retobox .btn{margin-top:8px}
+.lockbox{margin-top:22px;background:#fff;border:2.5px dashed var(--c);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.lockbox .lkicon{width:56px;height:56px;border-radius:50%;background:var(--s);color:var(--d);display:grid;place-items:center}
+.lockbox .lkicon svg{width:28px;height:28px}
+.lockbox h3{font-size:26px;color:var(--d)}.lockbox p{margin:0;max-width:65ch}
+.lockbox .tlist{width:100%}.lockbox .open{padding:0 22px}
+.add{border:2.5px dashed var(--c);background:#fff;border-radius:20px;min-height:56px;color:var(--d);font-family:Fredoka,sans-serif;font-weight:600;font-size:17px}
+</style>
+<style>
+/* Ventanas de código estilo VS Code (tema claro) */
+.win{border:2px solid #d9d4e6;border-radius:14px;overflow:hidden;background:#fff;margin-bottom:12px}
+.wbar{display:flex;align-items:center;gap:8px;background:#f3f3f3;border-bottom:1px solid #e5e5e5;padding:0 8px 0 12px;min-height:40px}
+.dots{display:flex;gap:6px;flex:none}.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.ftab{background:#fff;border-top:2px solid #007acc;padding:7px 12px 6px;font:13px "JetBrains Mono",monospace;color:#333;margin-bottom:-1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wbar .sp{flex:1}
+.wbar button{border:0;background:none;font:700 13px Nunito,sans-serif;color:#555;min-height:34px;padding:0 8px;border-radius:8px}
+.wbar button:hover{background:#e6e6e6}
+.code{display:grid;grid-template-columns:auto minmax(0,1fr);font:14px/1.65 "JetBrains Mono",ui-monospace,monospace;color:#1f1f1f}
+.gut{background:#fff;color:#a0a0a0;text-align:right;padding:12px 10px 12px 12px;user-select:none;white-space:pre;border-right:1px solid #f0f0f0}
+.code pre{margin:0;padding:12px 14px;overflow-x:auto;white-space:pre}
+.ed{display:grid;grid-template-columns:auto minmax(0,1fr);font:15px/1.65 "JetBrains Mono",ui-monospace,monospace;color:#1f1f1f;background:#fff;max-height:420px;overflow:hidden}
+.ed .gut{overflow:hidden}
+.ed .gut div{will-change:transform}
+.area{position:relative}
+.area pre,.area textarea{margin:0;padding:12px 14px;font:inherit;line-height:inherit;white-space:pre;tab-size:4;border:0;letter-spacing:0}
+.area pre{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.area textarea{position:relative;display:block;width:100%;min-height:200px;max-height:420px;resize:vertical;background:transparent;color:transparent;caret-color:#1f1f1f;overflow:auto;outline:none}
+.area textarea::selection{background:rgba(0,122,204,.25);color:transparent}
+.area textarea::placeholder{color:#a0a0a0}
+.ed:focus-within{box-shadow:inset 0 0 0 2px #007acc}
+.hljs-keyword{color:#af00db}.hljs-literal,.hljs-built_in.hljs-literal{color:#0000ff}.hljs-built_in{color:#795e26}.hljs-title,.hljs-title.function_{color:#795e26}.hljs-title.class_,.hljs-type{color:#267f99}
+.hljs-string{color:#a31515}.hljs-number{color:#098658}.hljs-comment{color:#008000;font-style:italic}.hljs-params,.hljs-variable,.hljs-attr{color:#001080}.hljs-meta{color:#795e26}.hljs-operator,.hljs-punctuation{color:#1f1f1f}.hljs-subst{color:#001080}
+.codes{display:flex;flex-direction:column}
+.kn{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.kn .fn{flex:1 1 200px;font-family:"JetBrains Mono",monospace;font-size:15px}
+</style>
+<section id="stage" class="wrap hide" aria-live="polite"></section>
+
+<style>
+#addf{position:fixed;inset:0;display:grid;place-items:center;z-index:9;padding:16px;background:rgba(59,53,83,.35)}
+#addf form{background:#fff;border:3px solid var(--pu);border-radius:24px;padding:22px;width:min(420px,100%);display:grid;gap:12px;box-shadow:0 8px 0 #e3d9fb}
+#addf h3{font-size:24px}
+#addf input{min-height:48px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px}
+#addf .row button{flex:1;min-height:46px;border-radius:14px;font-family:Fredoka,sans-serif;font-weight:600;border:2px solid var(--pu);background:#fff;color:#5b3fb0}
+#addf .row button[type=submit]{background:var(--pu);color:#fff}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-weight:700;font-size:15px;z-index:10;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+<div id="addf" class="hide">
+  <form id="af">
+    <h3 id="aftitle">Nuevo tema</h3>
+    <input id="an" placeholder="Nombre del tema" aria-label="Nombre del tema" maxlength="80">
+    <div class="row"><button type="button" id="acancel">Cancelar</button><button type="submit">Agregar</button></div>
+  </form>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+const C=String.raw;
+const R=[
+{id:'s1',name:'Python básico',c:'#9b7be0',s:'#efe8fc',d:'#5b3fb0',why:'La base de todo. Sin esto, nada de lo demás tiene sentido.',reto:'Escribe una función que reciba una lista de números y devuelva el mayor, sin usar max().',topics:[
+ {k:'var',n:'Variables y tipos de datos',e:'Una variable es una caja con nombre donde guardas un valor. Los tipos básicos son: int (números enteros), float (con decimales), str (texto, siempre entre comillas) y bool (True o False). Con type() le preguntas a Python qué tipo es algo.',l:'python',x:C`nombre = "Ana"        # str  -> texto
+edad = 22             # int  -> entero
+estatura = 1.68       # float -> decimal
+estudiando = True     # bool -> verdadero/falso
+
+print(type(edad))     # <class 'int'>
+print(nombre + " tiene " + str(edad) + " años")`,q:'¿Qué imprime print("5" + "5")? ¿Y print(5 + 5)? ¿Por qué dan resultados distintos?'},
+ {k:'if',n:'Condicionales: if, elif, else',e:'Permiten que tu programa tome decisiones. if revisa una condición y, si es True, ejecuta su bloque. elif revisa otra condición si la anterior falló, y else es el "si nada de lo anterior se cumplió". Los 4 espacios de sangría marcan qué está dentro de cada bloque.',l:'python',x:C`nota = 3.8
+
+if nota >= 4.5:
+    print("Excelente")
+elif nota >= 3.0:
+    print("Aprobaste")
+else:
+    print("Perdiste")`,q:'Si nota = 4.5, ¿qué se imprime? ¿Y qué pasaría si pones primero la condición nota >= 3.0?'},
+ {k:'loop',n:'Ciclos: for y while',e:'for recorre uno por uno los elementos de algo (una lista, un texto o un range). while repite mientras una condición sea True, así que cuidado con los ciclos infinitos. break sale del ciclo y continue salta a la siguiente vuelta.',l:'python',x:C`for i in range(1, 4):
+    print("Vuelta", i)
+
+contador = 3
+while contador > 0:
+    print(contador)
+    contador -= 1
+print("¡Despegue!")`,q:'¿Cuántas veces se imprime "Vuelta" con range(1, 4)? ¿Qué pasaría si borras la línea contador -= 1?'},
+ {k:'fn',n:'Funciones y parámetros',e:'Una función es un bloque de código con nombre que puedes reutilizar. Recibe parámetros (los datos de entrada) y devuelve un resultado con return. Si no tiene return, devuelve None.',l:'python',x:C`def area_rectangulo(base, altura):
+    return base * altura
+
+resultado = area_rectangulo(4, 5)
+print(resultado)  # 20`,q:'¿Cuál es la diferencia entre usar print() y usar return dentro de una función?'},
+ {k:'list',n:'Listas y tuplas',e:'Una lista guarda varios valores en orden y la puedes modificar: agregar con append, quitar con remove o cambiar por posición. Las posiciones (índices) empiezan en 0 y -1 es el último. Una tupla es parecida, pero no se puede cambiar.',l:'python',x:C`frutas = ["mango", "fresa", "lulo"]
+frutas.append("guayaba")
+
+print(frutas[0])    # mango
+print(frutas[-1])   # guayaba
+print(len(frutas))  # 4
+
+punto = (3, 7)      # tupla: no se modifica`,q:'Si frutas tiene 4 elementos, ¿qué pasa con frutas[4]? ¿Por qué?'},
+ {k:'dict',n:'Diccionarios y sets',e:'Un diccionario guarda pares clave: valor, como una ficha. Buscas los datos por su clave, no por su posición. Un set guarda elementos sin repetir y sin orden, ideal para quitar duplicados.',l:'python',x:C`video = {"titulo": "Listas en Python", "minutos": 12, "visto": False}
+print(video["titulo"])
+video["visto"] = True
+
+colores = {"rojo", "azul", "rojo"}
+print(colores)  # {'rojo', 'azul'}`,q:'¿Cómo guardarías muchos videos, cada uno con su título y su link? Escríbelo en el bloque de código.'},
+ {k:'err',n:'Manejo de errores: try / except',e:'Cuando algo falla, Python lanza una excepción y el programa se detiene. Con try / except atrapas ese error y decides qué hacer, en vez de que todo se caiga.',l:'python',x:C`try:
+    edad = int(input("Tu edad: "))
+    print("El próximo año tendrás", edad + 1)
+except ValueError:
+    print("Eso no es un número")`,q:'Si el usuario escribe "hola" y no tuvieras el try, ¿qué error saldría?'}
+]},
+{id:'s2',name:'Archivos y herramientas',c:'#4fa3e0',s:'#e4f2fc',d:'#1d6aa6',why:'Tus programas aprenden a guardar y leer información, y tú aprendes a guardar tu código.',reto:'Guarda tus 5 videos favoritos en un archivo JSON y escribe un programa que los vuelva a leer.',topics:[
+ {k:'txt',n:'Leer y escribir archivos de texto',e:'open() abre un archivo: "r" para leer, "w" para escribir (borra lo que había) y "a" para agregar al final. Si lo usas con with, el archivo se cierra solo.',l:'python',x:C`with open("diario.txt", "a", encoding="utf-8") as f:
+    f.write("Hoy aprendí ciclos\n")
+
+with open("diario.txt", encoding="utf-8") as f:
+    print(f.read())`,q:'¿Qué diferencia hay entre abrir un archivo con "w" y con "a"?'},
+ {k:'csv',n:'Archivos CSV',e:'Un CSV es una tabla guardada como texto: cada línea es una fila y las columnas van separadas por comas. Excel los abre. El módulo csv los lee fila por fila.',l:'python',x:C`import csv
+
+with open("gastos.csv", encoding="utf-8") as f:
+    for fila in csv.DictReader(f):
+        print(fila["categoria"], fila["valor"])`,q:'Lo que lee el módulo csv llega como texto. ¿Qué tendrías que hacer para poder sumar los valores?'},
+ {k:'json',n:'Archivos JSON',e:'JSON guarda datos con forma de diccionarios y listas. Es el formato que usan casi todas las APIs y apps. json.dump guarda y json.load lee.',l:'python',x:C`import json
+
+videos = [{"titulo": "Variables", "link": "https://youtu.be/..."}]
+
+with open("videos.json", "w", encoding="utf-8") as f:
+    json.dump(videos, f, ensure_ascii=False, indent=2)
+
+with open("videos.json", encoding="utf-8") as f:
+    print(json.load(f))`,q:'¿Qué tipo de dato de Python se parece más a un objeto JSON?'},
+ {k:'pip',n:'pip y entornos virtuales',e:'pip instala librerías que otras personas crearon, como pandas. Un entorno virtual es una carpeta aislada con las librerías de un solo proyecto, para que no choquen con las de otros.',l:'bash',x:C`python -m venv .venv
+.venv\Scripts\activate        # en Windows
+pip install pandas
+pip freeze > requirements.txt`,q:'¿Para qué sirve el archivo requirements.txt cuando otra persona quiere correr tu proyecto?'},
+ {k:'git',n:'Git y GitHub básico',e:'Git guarda el historial de tu código como fotos (commits). GitHub es la nube donde lo subes y donde lo ven los reclutadores. El flujo básico es: add, luego commit y luego push.',l:'bash',x:C`git init
+git add .
+git commit -m "Primera versión de mi app"
+git push origin main`,q:'¿Qué diferencia hay entre Git y GitHub?'}
+]},
+{id:'s3',name:'SQL',c:'#3fb57a',s:'#e2f6ea',d:'#1f7a4c',why:'El idioma de las bases de datos. Es lo que más piden en los trabajos de datos.',reto:'Crea una tabla de gastos en SQLite y saca cuánto gastaste por categoría.',topics:[
+ {k:'sel',n:'SELECT y WHERE',e:'SELECT elige qué columnas quieres ver, FROM dice de qué tabla y WHERE filtra solo las filas que cumplen una condición.',l:'sql',x:C`SELECT nombre, precio
+FROM productos
+WHERE precio > 10000;`,q:'¿Cómo traerías todas las columnas de la tabla productos?'},
+ {k:'ord',n:'ORDER BY y LIMIT',e:'ORDER BY ordena los resultados: ASC de menor a mayor y DESC de mayor a menor. LIMIT dice cuántas filas traer.',l:'sql',x:C`SELECT nombre, precio
+FROM productos
+ORDER BY precio DESC
+LIMIT 5;`,q:'Explica en palabras normales qué devuelve esta consulta.'},
+ {k:'grp',n:'GROUP BY y funciones de agregación',e:'GROUP BY junta las filas que comparten un valor y les aplica una función: COUNT cuenta, SUM suma, AVG promedia y MAX / MIN buscan el mayor o el menor.',l:'sql',x:C`SELECT categoria, SUM(valor) AS total
+FROM gastos
+GROUP BY categoria;`,q:'¿Cómo sacarías cuántos gastos hay por categoría, en vez del total?'},
+ {k:'join',n:'JOIN entre tablas',e:'JOIN une dos tablas usando una columna que tienen en común, como el id de un cliente.',l:'sql',x:C`SELECT p.id, c.nombre, p.total
+FROM pedidos p
+JOIN clientes c ON p.cliente_id = c.id;`,q:'¿Por qué los clientes se guardan en otra tabla en vez de repetir su nombre en cada pedido?'},
+ {k:'crt',n:'Crear tablas e insertar datos',e:'CREATE TABLE define las columnas y sus tipos, e INSERT agrega filas. SQLite ya viene incluido en Python, sin instalar nada.',l:'sql',x:C`CREATE TABLE gastos (
+  id INTEGER PRIMARY KEY,
+  categoria TEXT,
+  valor INTEGER
+);
+
+INSERT INTO gastos (categoria, valor)
+VALUES ('comida', 15000);`,q:'¿Para qué sirve PRIMARY KEY?'}
+]},
+{id:'s4',name:'Pandas',c:'#ee6f9c',s:'#fde7ef',d:'#b23a68',why:'Analizar miles de filas de datos con pocas líneas de Python.',reto:'Descarga un dataset de Kaggle o datos.gov.co y responde 3 preguntas sobre él usando pandas.',topics:[
+ {k:'df',n:'Series y DataFrames',e:'Una Series es una columna con nombre. Un DataFrame es una tabla completa, como una hoja de Excel, hecha de varias Series.',l:'python',x:C`import pandas as pd
+
+df = pd.DataFrame({
+    "producto": ["arroz", "leche", "pan"],
+    "precio": [4200, 3800, 2500],
+})
+print(df)
+print(df["precio"].mean())`,q:'¿Qué tipo de objeto es df["precio"]?'},
+ {k:'read',n:'Leer un CSV y explorar los datos',e:'pd.read_csv carga un archivo. head() muestra las primeras filas, info() las columnas y sus tipos, y describe() da estadísticas rápidas.',l:'python',x:C`df = pd.read_csv("ventas.csv")
+
+print(df.head())
+df.info()
+print(df.describe())`,q:'¿Qué es lo primero que harías al abrir un dataset nuevo, y por qué?'},
+ {k:'filt',n:'Filtrar y seleccionar',e:'Filtras poniendo una condición dentro de corchetes. & significa "y", | significa "o", y cada condición va entre paréntesis. Con loc eliges filas y columnas al tiempo.',l:'python',x:C`caros = df[df["precio"] > 4000]
+
+bogota = df[(df["ciudad"] == "Bogotá") & (df["precio"] > 4000)]
+
+print(df.loc[df["precio"] > 4000, ["producto", "precio"]])`,q:'¿Por qué cada condición va entre paréntesis cuando usas &?'},
+ {k:'clean',n:'Limpiar datos: nulos y duplicados',e:'Los datos reales vienen sucios: vacíos (NaN), repetidos o con formatos raros. isna() encuentra los vacíos, dropna y fillna los quitan o los rellenan, y drop_duplicates quita filas repetidas.',l:'python',x:C`print(df.isna().sum())
+
+df = df.drop_duplicates()
+df["precio"] = df["precio"].fillna(df["precio"].median())`,q:'¿Cuándo es mejor rellenar un vacío en vez de borrar la fila entera?'},
+ {k:'agg',n:'Agrupar y resumir',e:'groupby agrupa y resume, igual que GROUP BY en SQL.',l:'python',x:C`resumen = df.groupby("categoria")["precio"].agg(["count", "mean", "sum"])
+print(resumen.sort_values("sum", ascending=False))`,q:'Escribe la consulta SQL que haría lo mismo que este código.'}
+]},
+{id:'s5',name:'Visualización',c:'#f2994a',s:'#fdeedd',d:'#a8561a',why:'Convertir números en gráficas que cualquiera entiende.',reto:'Haz 3 gráficas que expliquen algo interesante de tu dataset.',topics:[
+ {k:'mpl',n:'Matplotlib básico',e:'Matplotlib dibuja gráficas con Python: plt.plot para líneas y plt.bar para barras. Siempre ponle título y nombre a los ejes.',l:'python',x:C`import matplotlib.pyplot as plt
+
+meses = ["Ene", "Feb", "Mar"]
+ventas = [120, 150, 90]
+
+plt.bar(meses, ventas, color="#f6a5c0")
+plt.title("Ventas por mes")
+plt.ylabel("Unidades")
+plt.show()`,q:'¿Por qué una gráfica sin título ni ejes es un problema?'},
+ {k:'charts',n:'Barras, líneas y dispersión',e:'Usa barras para comparar categorías, líneas para ver cambios en el tiempo y dispersión para ver si dos variables se relacionan. Evita las tortas con muchas partes.',l:'python',x:C`plt.scatter(df["horas_estudio"], df["nota"])
+plt.xlabel("Horas de estudio")
+plt.ylabel("Nota")
+plt.show()`,q:'Quieres mostrar cómo cambió el precio del dólar durante un año: ¿qué gráfica usas?'},
+ {k:'bi',n:'Power BI o Looker Studio',e:'Son herramientas para crear dashboards interactivos casi sin programar: conectas los datos, arrastras gráficas y agregas filtros. Las piden mucho en empleos de analista.',q:'¿Qué ventaja tiene un dashboard frente a una gráfica suelta?'},
+ {k:'story',n:'Contar una historia con datos',e:'Un buen análisis responde una pregunta. La estructura es: la pregunta, lo que encontraste, la gráfica que lo demuestra y lo que recomiendas.',q:'Piensa en una pregunta sobre tus propios gastos que podrías responder con datos.'}
+]},
+{id:'s6',name:'Proyecto de portafolio',c:'#e0a800',s:'#fdf5d6',d:'#7a5c00',why:'La prueba de que sabes hacerlo. Esto es lo que ve un reclutador.',reto:'Explica tu proyecto en 2 minutos a alguien que no sabe nada de datos.',topics:[
+ {k:'pick',n:'Elegir un tema que te guste',e:'Escoge algo que te dé curiosidad: videojuegos, fútbol, música o precios en Colombia. Si el tema te interesa, vas a terminar el proyecto. Kaggle y datos.gov.co tienen datasets gratis.',q:'Escribe 3 temas que te darían curiosidad analizar.'},
+ {k:'an',n:'Limpiar y analizar los datos',e:'Plantea de 3 a 5 preguntas, limpia los datos con pandas y responde cada pregunta con un número o una gráfica. Ve anotando lo que haces en un notebook.',q:'¿Cómo vas a saber que tu análisis ya está terminado?'},
+ {k:'gh',n:'Publicarlo en GitHub con un buen README',e:'El README explica qué pregunta respondiste, qué datos usaste, qué encontraste (con imágenes) y cómo correr el código.',q:'Si un reclutador solo lee tu README durante 30 segundos, ¿qué debe ver primero?'},
+ {k:'port',n:'Agregarlo a tu portafolio web',e:'Agrega una tarjeta en tu portafolio con una imagen, un resumen de una línea y el link al repositorio.',q:'¿Qué hace que un proyecto de portafolio destaque frente a un tutorial copiado?'}
+]}
+];
+/* ---- niveles nuevos y ajustes ---- */
+R.push(
+{id:'s7',name:'Python intermedio',c:'#2fb3b3',s:'#dff6f5',d:'#1a7474',why:'Escribir código más limpio y organizado, como lo hace un programador de verdad.',reto:'Crea una clase Video con título y minutos, y un método que diga si dura más de 10 minutos.',topics:[
+ {k:'fstr',n:'f-strings y métodos de texto',e:'Las f-strings meten variables dentro de un texto poniendo una f antes de las comillas. Los textos traen métodos muy útiles: upper, lower, strip (quita espacios), split (lo parte en una lista) y replace.',l:'python',x:C`nombre = "  ana maría  "
+limpio = nombre.strip().title()
+print(f"Hola, {limpio}. Te faltan {3 * 2} temas")
+
+frase = "python,sql,pandas"
+print(frase.split(","))  # ['python', 'sql', 'pandas']`,q:'¿Qué devuelve "  Hola  ".strip().lower()?'},
+ {k:'comp',n:'Comprensiones de listas',e:'Son una forma corta de crear una lista a partir de otra en una sola línea. Se leen así: "dame esto, por cada elemento, si cumple esta condición".',l:'python',x:C`numeros = [1, 2, 3, 4, 5, 6]
+
+cuadrados = [n ** 2 for n in numeros]
+pares = [n for n in numeros if n % 2 == 0]
+
+print(cuadrados)  # [1, 4, 9, 16, 25, 36]
+print(pares)      # [2, 4, 6]`,q:'Reescribe la lista de pares con un for normal y append. ¿Cuál se lee más fácil?'},
+ {k:'mod',n:'Módulos e import',e:'Un módulo es un archivo .py con funciones que puedes reutilizar. Python trae muchos incluidos (math, random, datetime) y también puedes crear los tuyos e importarlos.',l:'python',x:C`import random
+from math import sqrt
+
+print(random.randint(1, 6))  # un dado
+print(sqrt(81))              # 9.0
+
+# desde otro archivo tuyo:
+# from mis_utilidades import saludar`,q:'¿Qué diferencia hay entre import math y from math import sqrt?'},
+ {k:'date',n:'Fechas con datetime',e:'datetime maneja fechas y horas: la fecha de hoy, cuántos días hay entre dos fechas o cómo convertir un texto en fecha. En análisis de datos casi siempre hay fechas.',l:'python',x:C`from datetime import date, datetime
+
+hoy = date.today()
+examen = date(2027, 2, 15)
+print((examen - hoy).days, "días para el examen")
+
+fecha = datetime.strptime("20/12/2026", "%d/%m/%Y")
+print(fecha.year)`,q:'¿Para qué sirve strptime y qué significa "%d/%m/%Y"?'},
+ {k:'poo',n:'Clases y objetos (POO)',e:'Una clase es un molde y los objetos son las cosas que fabricas con ese molde. La clase define atributos (sus datos) y métodos (lo que puede hacer). __init__ se ejecuta cada vez que creas un objeto.',l:'python',x:C`class Tema:
+    def __init__(self, nombre, nivel):
+        self.nombre = nombre
+        self.nivel = nivel
+        self.dominado = False
+
+    def dominar(self):
+        self.dominado = True
+        print(f"¡Dominaste {self.nombre}!")
+
+t = Tema("Variables", 1)
+t.dominar()`,q:'¿Qué es self y por qué aparece en cada método?'},
+ {k:'lam',n:'lambda y sorted',opt:1,e:'lambda crea funciones pequeñas de una sola línea. Se usa mucho con sorted para ordenar según un criterio.',l:'python',x:C`videos = [("Pandas", 25), ("SQL", 12), ("Git", 8)]
+cortos_primero = sorted(videos, key=lambda v: v[1])
+print(cortos_primero)`,q:'¿Cómo los ordenarías de mayor a menor duración?'}
+]},
+{id:'s8',name:'SQL intermedio',c:'#7fae2e',s:'#eef6dc',d:'#4d6b12',why:'Las consultas que separan a alguien que "vio SQL" de alguien que de verdad lo domina.',reto:'Con tu tabla de gastos, saca el gasto más grande de cada categoría usando una función de ventana.',topics:[
+ {k:'case',n:'CASE WHEN',e:'Es el if de SQL: crea una columna nueva cuyo valor depende de condiciones.',l:'sql',x:C`SELECT nombre, precio,
+  CASE
+    WHEN precio > 20000 THEN 'caro'
+    WHEN precio > 5000 THEN 'normal'
+    ELSE 'barato'
+  END AS rango
+FROM productos;`,q:'¿Cómo contarías cuántos productos hay en cada rango?'},
+ {k:'having',n:'HAVING',e:'WHERE filtra filas antes de agrupar; HAVING filtra los grupos después de GROUP BY. Por eso los totales se filtran con HAVING.',l:'sql',x:C`SELECT categoria, SUM(valor) AS total
+FROM gastos
+GROUP BY categoria
+HAVING SUM(valor) > 100000;`,q:'¿Por qué WHERE SUM(valor) > 100000 da error?'},
+ {k:'sub',n:'Subconsultas',e:'Una consulta dentro de otra. Sirve, por ejemplo, para comparar cada fila contra un promedio.',l:'sql',x:C`SELECT nombre, precio
+FROM productos
+WHERE precio > (SELECT AVG(precio) FROM productos);`,q:'Explica en palabras normales qué devuelve esta consulta.'},
+ {k:'cte',n:'CTE con WITH',e:'WITH le pone nombre a una consulta para usarla después como si fuera una tabla. Hace que las consultas largas se lean paso a paso.',l:'sql',x:C`WITH totales AS (
+  SELECT categoria, SUM(valor) AS total
+  FROM gastos
+  GROUP BY categoria
+)
+SELECT * FROM totales
+ORDER BY total DESC;`,q:'¿Qué ventaja tiene usar WITH frente a meter una subconsulta dentro de otra?'},
+ {k:'win',n:'Funciones de ventana',e:'Calculan algo sobre un grupo de filas sin juntarlas en una sola fila: rankings, acumulados o comparar con la fila anterior. Las más usadas son ROW_NUMBER, RANK y SUM() OVER.',l:'sql',x:C`SELECT categoria, valor,
+  RANK() OVER (PARTITION BY categoria ORDER BY valor DESC) AS puesto
+FROM gastos;`,q:'¿Qué diferencia hay entre GROUP BY y PARTITION BY?'},
+ {k:'pg',n:'PostgreSQL y DBeaver',h:1,e:'PostgreSQL es una base de datos profesional y gratuita que usan muchas empresas. DBeaver es un programa para conectarte a bases de datos y escribir SQL cómodamente.',q:'¿Qué ventaja tiene PostgreSQL frente a SQLite en una empresa con muchos usuarios?'}
+]},
+{id:'s9',name:'Estadística para datos',c:'#e8716a',s:'#fde6e4',d:'#a63a33',why:'Sin estadística los números engañan. Esto te ayuda a sacar conclusiones correctas.',reto:'Toma una columna de tu dataset y explica cómo se comporta usando media, mediana y desviación estándar.',topics:[
+ {k:'cent',n:'Media, mediana y moda',e:'La media es el promedio. La mediana es el valor del medio cuando ordenas los datos, y no se deja engañar por valores extremos. La moda es el valor que más se repite.',l:'python',x:C`import pandas as pd
+
+sueldos = pd.Series([1.4, 1.5, 1.6, 1.8, 25])  # millones
+print(sueldos.mean())    # 6.26 -> engaña
+print(sueldos.median())  # 1.6  -> más realista`,q:'Si en un barrio vive un millonario, ¿qué representa mejor el ingreso típico: la media o la mediana?'},
+ {k:'disp',n:'Desviación estándar y percentiles',e:'Miden qué tan regados están los datos. La desviación estándar dice cuánto se alejan del promedio en general. Un percentil dice qué valor deja por debajo a cierto porcentaje de los datos.',l:'python',x:C`print(df["precio"].std())
+print(df["precio"].quantile([0.25, 0.5, 0.75]))`,q:'Dos cursos tienen promedio 3.5, pero uno tiene desviación 0.2 y el otro 1.5. ¿Qué te dice eso de cada curso?'},
+ {k:'dist',n:'Distribuciones y valores atípicos',e:'La distribución es la forma que tienen los datos; la normal tiene forma de campana. Los valores atípicos (outliers) son datos muy alejados del resto: pueden ser errores o casos especiales.',l:'python',x:C`q1, q3 = df["precio"].quantile([0.25, 0.75])
+iqr = q3 - q1
+atipicos = df[(df["precio"] < q1 - 1.5 * iqr) | (df["precio"] > q3 + 1.5 * iqr)]
+print(len(atipicos), "valores atípicos")`,q:'¿Por qué no deberías borrar un valor atípico sin entender de dónde salió?'},
+ {k:'corr',n:'Correlación no es causalidad',e:'La correlación mide si dos variables se mueven juntas, en una escala de -1 a 1. Que se muevan juntas no significa que una cause la otra.',l:'python',x:C`print(df["horas_estudio"].corr(df["nota"]))`,q:'Cuando hace calor suben las ventas de helado y también los ahogamientos. ¿El helado causa ahogamientos? ¿Qué está pasando en realidad?'},
+ {k:'ab',n:'Pruebas A/B',opt:1,e:'Comparan dos versiones de algo (por ejemplo, dos botones en una página) para saber cuál funciona mejor y si la diferencia es real o fue suerte.',q:'¿Por qué necesitas suficientes personas en cada grupo para confiar en el resultado?'}
+]},
+{id:'s10',name:'Herramientas del analista',c:'#6b85e8',s:'#e6ebfd',d:'#3348a8',why:'Lo que vas a ver en casi todas las ofertas de trabajo de analista de datos.',reto:'Crea un dashboard en Power BI o Looker Studio con 3 gráficas y al menos un filtro.',topics:[
+ {k:'excel',n:'Excel avanzado',h:1,e:'Tablas dinámicas para resumir, BUSCARX para traer datos de otra tabla y SUMAR.SI.CONJUNTO para sumar con condiciones. Muchas empresas todavía trabajan casi todo en Excel.',l:'plaintext',x:C`=BUSCARX(A2; Clientes[Id]; Clientes[Nombre])
+=SUMAR.SI.CONJUNTO(Ventas[Valor]; Ventas[Ciudad]; "Bogotá")`,q:'¿Para qué sirve una tabla dinámica?'},
+ {k:'pbi',n:'Power BI y DAX básico',h:1,e:'Power BI conecta datos, crea relaciones entre tablas y arma dashboards. DAX es su lenguaje de fórmulas para crear medidas, como totales o porcentajes.',l:'plaintext',x:C`Total ventas = SUM(Ventas[Valor])
+Ventas Bogotá = CALCULATE([Total ventas], Ventas[Ciudad] = "Bogotá")`,q:'¿Qué diferencia hay entre una columna calculada y una medida?'},
+ {k:'api',n:'APIs con requests',e:'Una API es una puerta para pedirle datos a otro sistema por internet. Con la librería requests haces la petición y recibes la respuesta, casi siempre en JSON.',l:'python',x:C`import requests
+
+r = requests.get("https://api.github.com/users/octocat")
+print(r.status_code)  # 200 = todo bien
+datos = r.json()
+print(datos["public_repos"])`,q:'¿Qué significa el código 200 en una respuesta? ¿Y el 404?'},
+ {k:'scrap',n:'Web scraping',opt:1,e:'Es sacar datos de una página web leyendo su HTML, por ejemplo con BeautifulSoup. Revisa siempre que la página lo permita.',l:'python',x:C`from bs4 import BeautifulSoup
+import requests
+
+html = requests.get("https://example.com").text
+sopa = BeautifulSoup(html, "html.parser")
+print(sopa.find("h1").text)`,q:'Si una página tiene API, ¿por qué es mejor usarla en vez de hacer scraping?'},
+ {k:'auto',n:'Automatizar reportes',opt:1,e:'Es un script que lee los datos, calcula los números y guarda un Excel o un resumen cada semana, sin que lo hagas a mano.',l:'python',x:C`resumen = df.groupby("categoria")["valor"].sum()
+resumen.to_excel("reporte_semanal.xlsx")`,q:'¿Qué tarea repetitiva de tu vida o tu trabajo podrías automatizar con Python?'}
+]},
+{id:'s11',name:'Machine learning y nube',c:'#c065d6',s:'#f7e6fb',d:'#7f2c94',why:'Para cuando ya seas analista: el camino hacia ciencia de datos e ingeniería de datos.',reto:'Entrena un modelo que prediga un número de tu dataset y explica qué tan bueno es.',topics:[
+ {k:'ml',n:'Qué es machine learning',e:'Es enseñarle a un programa a encontrar patrones en los datos para hacer predicciones. En el aprendizaje supervisado aprende con ejemplos que ya traen la respuesta; en el no supervisado busca grupos por su cuenta.',q:'Predecir el precio de una casa, ¿es supervisado o no supervisado? ¿Por qué?'},
+ {k:'reg',n:'Regresión lineal con scikit-learn',e:'Predice un número a partir de otros datos. Separas los datos en entrenamiento y prueba para comprobar que el modelo funciona con datos que nunca ha visto.',l:'python',x:C`from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+X = df[["horas_estudio"]]
+y = df["nota"]
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2)
+
+modelo = LinearRegression().fit(X_tr, y_tr)
+print(modelo.score(X_te, y_te))`,q:'¿Por qué no se evalúa el modelo con los mismos datos con los que se entrenó?'},
+ {k:'clus',n:'Agrupamiento con K-Means',opt:1,e:'Encuentra grupos de datos parecidos sin que le digas cuáles son; por ejemplo, tipos de clientes según cómo compran.',l:'python',x:C`from sklearn.cluster import KMeans
+
+grupos = KMeans(n_clusters=3, n_init=10).fit_predict(df[["gasto", "visitas"]])
+df["grupo"] = grupos`,q:'¿Cómo usaría una tienda estos grupos de clientes?'},
+ {k:'etl',n:'ETL y pipelines de datos',e:'ETL significa Extraer, Transformar y Cargar: sacar datos de varias fuentes, limpiarlos y guardarlos donde se van a analizar. Es la base de la ingeniería de datos.',q:'Describe con tus palabras un ETL para las ventas diarias de una tienda.'},
+ {k:'bq',n:'Datos en la nube: BigQuery',h:1,opt:1,e:'BigQuery, de Google, guarda y consulta millones de filas con SQL normal, sin instalar nada. Tiene una capa gratuita para practicar.',q:'¿Por qué una empresa guardaría sus datos en la nube en vez de en archivos de Excel?'}
+]}
+);
+{
+  const S_=id=>R.find(s=>s.id===id);
+  S_('s1').name='Fundamentos de Python';
+  S_('s3').name='SQL básico';
+  S_('s2').topics.unshift({k:'term',n:'La terminal',h:1,e:'La terminal te deja manejar el computador escribiendo comandos. Al programar la vas a usar todo el tiempo: moverte entre carpetas, correr tus programas e instalar cosas.',l:'bash',x:C`cd Documentos        # entrar a una carpeta
+dir                  # ver los archivos (en Mac/Linux: ls)
+mkdir mi_proyecto    # crear una carpeta
+python main.py       # correr tu programa`,q:'¿Qué comando usarías para entrar a una carpeta y cuál para correr un archivo de Python?'});
+  S_('s2').topics.push({k:'jup',n:'VS Code y Jupyter Notebook',h:1,e:'VS Code es el editor donde escribes programas completos. Jupyter (o Google Colab, en el navegador) te deja correr el código por partes y ver resultados y gráficas al instante; es el favorito de los analistas.',q:'¿Cuándo usarías un notebook y cuándo un archivo .py normal?'});
+  S_('s2').topics.forEach(t=>{if(t.k==='pip'||t.k==='git')t.h=1});
+  S_('s4').topics.unshift({k:'np',n:'NumPy básico',e:'NumPy es la base sobre la que está construido pandas: trabaja con arreglos de números y hace cálculos sobre todos a la vez, sin escribir ciclos.',l:'python',x:C`import numpy as np
+
+precios = np.array([4200, 3800, 2500])
+print(precios * 1.19)              # con IVA, todos a la vez
+print(precios.mean(), precios.max())`,q:'¿Qué ventaja tiene multiplicar un array de NumPy frente a recorrer una lista con un for?'});
+  S_('s4').topics.push({k:'merge',n:'Unir tablas con merge',e:'merge une dos DataFrames usando una columna que tienen en común, igual que JOIN en SQL.',l:'python',x:C`ventas = pd.merge(pedidos, clientes,
+                  left_on="cliente_id", right_on="id",
+                  how="left")`,q:'¿Qué pasa con los pedidos que no tienen cliente si usas how="inner" en vez de "left"?'},
+   {k:'fechas',n:'Fechas en pandas',e:'pd.to_datetime convierte texto en fechas. Después puedes sacar el mes, el año o el día de la semana y agrupar por tiempo.',l:'python',x:C`df["fecha"] = pd.to_datetime(df["fecha"])
+df["mes"] = df["fecha"].dt.month
+print(df.groupby("mes")["valor"].sum())`,q:'¿Cómo sacarías las ventas por día de la semana?'});
+  S_('s5').topics.forEach(t=>{if(t.k==='bi')t.h=1});
+  S_('s5').topics.splice(2,0,{k:'sns',n:'Seaborn',h:1,opt:1,e:'Seaborn está construido sobre Matplotlib y hace gráficas estadísticas más bonitas con menos código.',l:'python',x:C`import seaborn as sns
+
+sns.histplot(df["precio"], bins=20)`,q:'¿Qué muestra un histograma?'});
+  const ORDER=['s1','s7','s2','s3','s8','s4','s5','s9','s10','s6','s11'];
+  R.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+}
+const lvl=st=>R.indexOf(st)+1;
+const req=st=>topicsOf(st).filter(t=>!t.opt&&!t.custom);
+const isDone=st=>req(st).every(t=>stat(t.id)==='dom')&&!!g('reto-'+st.id).done;
+function isOpen(st){const i=R.indexOf(st);return i<=0||!!g('lv-'+st.id).open||isDone(R[i-1])}
+/* ---- banco de quizzes: [pregunta, respuesta correcta, distractor, distractor, distractor] ---- */
+const QZ={
+'s1-var':[["¿Qué tipo de dato es `\"25\"`?","str","int","float","bool"],["¿Qué imprime `print(type(3.0))`?","<class 'float'>","<class 'int'>","<class 'str'>","Da error"],["¿Qué pasa con `print(\"5\" + 5)`?","Da error: no se puede sumar texto con número","Imprime 10","Imprime 55","Imprime 5 5"]],
+'s1-if':[["Si `x = 7`, ¿qué imprime?\n`if x > 10: print('A')`\n`elif x > 5: print('B')`\n`else: print('C')`","B","A","C","B y C"],["¿Qué operador compara si dos valores son iguales?","==","=","!=","=>"],["Con `edad = 18`, ¿cuál condición es True?","edad >= 18","edad > 18","edad < 18","edad != 18"]],
+'s1-loop':[["¿Qué números produce `range(2, 5)`?","2, 3, 4","2, 3, 4, 5","3, 4, 5","0, 1, 2, 3, 4"],["¿Cuántas veces se repite este ciclo?\n`n = 0`\n`while n < 3:`\n`    n += 1`","3","2","4","Infinitas"],["¿Qué hace `break` dentro de un ciclo?","Sale del ciclo de inmediato","Salta a la siguiente vuelta","Reinicia el ciclo","Detiene todo el programa"]],
+'s1-fn':[["¿Qué devuelve una función que no tiene `return`?","None","0","Un texto vacío","Da error"],["Con `def doble(n): return n * 2`, ¿cuánto vale `doble(doble(3))`?","12","6","9","Da error"],["En `def saludar(nombre):`, ¿qué es `nombre`?","Un parámetro","Un valor de retorno","Un módulo","Una clase"]],
+'s1-list':[["Con `l = [10, 20, 30]`, ¿qué es `l[1]`?","20","10","30","Da error"],["¿Qué hace `l.append(5)`?","Agrega 5 al final de la lista","Agrega 5 al inicio","Borra el 5","Suma 5 a cada elemento"],["¿Qué diferencia hay entre una lista y una tupla?","La tupla no se puede modificar","La lista no se puede modificar","La tupla solo guarda números","No hay ninguna diferencia"]],
+'s1-dict':[["Con `d = {'a': 1, 'b': 2}`, ¿qué es `d['b']`?","2","'b'","1","Da error"],["¿Qué imprime `print(len({1, 1, 2, 3}))`?","3","4","2","Da error"],["¿Cómo agregas la clave 'c' con valor 3 al diccionario `d`?","d['c'] = 3","d.append('c', 3)","d + {'c': 3}","d.add(3)"]],
+'s1-err':[["¿Qué error sale con `int('hola')`?","ValueError","TypeError","NameError","ZeroDivisionError"],["¿Cuándo se ejecuta el bloque `except`?","Solo si ocurre un error dentro del try","Siempre","Nunca","Antes del try"],["¿Qué produce `10 / 0`?","ZeroDivisionError","ValueError","Imprime infinito","Imprime 0"]],
+'s7-fstr':[["Con `n = 3`, ¿qué imprime `print(f\"Tengo {n * 2} temas\")`?","Tengo 6 temas","Tengo {n * 2} temas","Tengo n * 2 temas","Da error"],["¿Qué devuelve `\"a-b-c\".split(\"-\")`?","['a', 'b', 'c']","'abc'","['a-b-c']","('a', 'b', 'c')"],["¿Qué devuelve `\"  Hola \".strip()`?","'Hola'","'  Hola'","'hola'","'Hola '"]],
+'s7-comp':[["¿Qué da `[n * 10 for n in range(3)]`?","[0, 10, 20]","[10, 20, 30]","[0, 1, 2]","[30]"],["¿Qué da `[x for x in [1, 2, 3, 4] if x > 2]`?","[3, 4]","[1, 2]","[2, 3, 4]","[True, True]"],["¿Qué da `[len(p) for p in ['sol', 'luna']]`?","[3, 4]","[7]","['sol', 'luna']","[1, 1]"]],
+'s7-mod':[["Después de `from math import sqrt`, ¿cómo la usas?","sqrt(16)","math.sqrt(16)","import.sqrt(16)","math(16)"],["¿Qué es un módulo?","Un archivo .py con código reutilizable","Una variable global","Un tipo de dato","Un error de Python"],["¿Qué hace `random.randint(1, 6)`?","Da un entero al azar entre 1 y 6, incluidos","Da un decimal entre 1 y 6","Da 6 números al azar","Da siempre 1"]],
+'s7-date':[["¿Qué devuelve `date.today()`?","La fecha de hoy","La hora actual en texto","Solo el año actual","Un error"],["Si restas dos fechas, ¿qué atributo te da el número de días?",".days",".day",".count",".date"],["En `\"%d/%m/%Y\"`, ¿qué representa `%m`?","El mes","Los minutos","El día","El año"]],
+'s7-poo':[["¿Cuándo se ejecuta `__init__`?","Al crear un objeto de la clase","Al borrar el objeto","Al importar el archivo","Nunca, es opcional"],["¿Qué es `self` dentro de un método?","El objeto con el que se está trabajando","El nombre de la clase","Una palabra para imprimir","Un parámetro que se puede quitar sin problema"],["Con `t = Tema('SQL', 4)`, ¿cómo lees su nombre?","t.nombre","Tema.nombre()","t['nombre']","nombre(t)"]],
+'s2-term':[["¿Qué comando entra a una carpeta?","cd","mkdir","dir","run"],["¿Qué hace `mkdir datos`?","Crea una carpeta llamada datos","Borra la carpeta datos","Entra a la carpeta datos","Lista los archivos de datos"],["¿Cómo corres el archivo `main.py`?","python main.py","run main.py","open main.py","cd main.py"]],
+'s2-txt':[["¿Qué modo de `open` borra el contenido anterior?","\"w\"","\"a\"","\"r\"","Ninguno"],["¿Por qué se usa `with open(...)`?","Para que el archivo se cierre solo","Para abrirlo más rápido","Para leerlo en mayúsculas","Porque Python no deja abrirlo de otra forma"],["¿Qué devuelve `f.read()`?","Todo el contenido como texto","Solo la primera línea","Una lista de números","El nombre del archivo"]],
+'s2-csv':[["En un CSV, ¿qué separa normalmente las columnas?","Comas","Saltos de línea","Puntos","Espacios dobles"],["Con `csv.DictReader`, ¿cómo llega cada fila?","Como un diccionario con los nombres de las columnas","Como un número","Como una tupla sin nombres","Como un DataFrame"],["Si lees `'1500'` de un CSV y quieres sumarlo, ¿qué haces?","Convertirlo con int() o float()","Sumarlo directamente","Usar str()","Nada, ya es un número"]],
+'s2-json':[["¿Qué función guarda datos en un archivo JSON?","json.dump","json.load","json.read","json.save"],["¿A qué se parece el JSON `{\"a\": 1}` en Python?","Un diccionario","Una lista","Un set","Una tupla"],["¿Para qué sirve `ensure_ascii=False`?","Para guardar tildes y ñ tal como son","Para comprimir el archivo","Para ordenar las claves","Para borrar lo anterior"]],
+'s2-pip':[["¿Qué hace `pip install pandas`?","Instala la librería pandas","Crea un entorno virtual","Actualiza Python","Abre pandas"],["¿Para qué sirve un entorno virtual?","Aislar las librerías de cada proyecto","Hacer Python más rápido","Guardar el código en la nube","Correr Python sin instalarlo"],["¿Qué guarda `requirements.txt`?","La lista de librerías que usa el proyecto","El código principal","Las contraseñas","El historial de Git"]],
+'s2-git':[["¿Qué es un commit?","Una foto guardada de tus cambios","Subir el código a GitHub","Crear un repositorio","Borrar cambios"],["¿Qué comando sube tus commits a GitHub?","git push","git add","git commit","git init"],["¿Cuál es el orden correcto?","add → commit → push","commit → add → push","push → add → commit","add → push → commit"]],
+'s2-jup':[["¿Qué ventaja tiene un notebook de Jupyter?","Correr el código por partes y ver resultados al instante","Que no necesita Python","Que siempre es más rápido que un .py","Que no deja cometer errores"],["¿Qué es Google Colab?","Jupyter en el navegador, sin instalar nada","Un editor de texto de Google","Una base de datos","Un curso de Python"],["Para un programa completo que otras personas van a ejecutar, ¿qué usas?","Un archivo .py en VS Code","Siempre un notebook","Un Excel","Un CSV"]],
+'s3-sel':[["¿Qué trae `SELECT * FROM productos`?","Todas las columnas de productos","Solo la primera columna","La cantidad de filas","Nada, porque falta WHERE"],["¿Qué parte de la consulta filtra filas?","WHERE","SELECT","FROM","ORDER BY"],["¿Cómo filtras los productos de la categoría 'aseo'?","WHERE categoria = 'aseo'","WHERE categoria == aseo","FILTER categoria 'aseo'","SELECT 'aseo'"]],
+'s3-ord':[["¿Qué hace `ORDER BY precio DESC`?","Ordena de mayor a menor precio","Ordena de menor a mayor","Borra los precios","Agrupa por precio"],["¿Qué hace `LIMIT 3`?","Trae solo 3 filas","Trae 3 columnas","Salta 3 filas","Divide en 3 grupos"],["Para el producto más barato, ¿qué combinas?","ORDER BY precio ASC LIMIT 1","ORDER BY precio DESC LIMIT 1","WHERE precio LIMIT 1","GROUP BY precio"]],
+'s3-grp':[["¿Qué hace `COUNT(*)`?","Cuenta filas","Suma valores","Saca el promedio","Cuenta columnas"],["Para el total gastado por categoría, ¿qué usas?","SUM(valor) con GROUP BY categoria","COUNT(valor) sin GROUP BY","AVG(categoria)","ORDER BY categoria"],["¿Qué devuelve `AVG(nota)`?","El promedio de las notas","La nota más alta","Cuántas notas hay","La suma de las notas"]],
+'s3-join':[["¿Para qué sirve JOIN?","Unir tablas por una columna en común","Ordenar resultados","Borrar duplicados","Crear tablas"],["En `ON p.cliente_id = c.id`, ¿qué se indica?","Qué columnas conectan las dos tablas","Qué columnas mostrar","Cómo ordenar","Qué filas borrar"],["Con INNER JOIN, un pedido cuyo cliente no existe…","No aparece en el resultado","Aparece con el cliente vacío","Da error","Aparece dos veces"]],
+'s3-crt':[["¿Qué comando agrega filas a una tabla?","INSERT INTO","CREATE TABLE","SELECT","ADD ROW"],["¿Qué garantiza PRIMARY KEY?","Que cada fila tenga un identificador único","Que la tabla sea más rápida","Que no haya textos","Que la tabla no se pueda borrar"],["¿Qué tipo usarías para guardar un nombre en SQLite?","TEXT","INTEGER","REAL","BOOLEAN"]],
+'s8-case':[["¿Qué es CASE WHEN en SQL?","Un if que crea valores según condiciones","Un tipo de JOIN","Una forma de ordenar","Una función de suma"],["¿Con qué palabra termina un CASE?","END","STOP","CLOSE","DONE"],["Si ningún WHEN se cumple y no hay ELSE, ¿qué devuelve?","NULL","0","Un error","El valor del primer WHEN"]],
+'s8-having':[["¿Cuándo filtra HAVING?","Después de agrupar","Antes de agrupar","Solo dentro de un JOIN","Nunca se usa con GROUP BY"],["Para ver solo las categorías con más de 5 gastos, ¿qué usas?","HAVING COUNT(*) > 5","WHERE COUNT(*) > 5","LIMIT 5","ORDER BY 5"],["¿Se pueden usar WHERE y HAVING en la misma consulta?","Sí: WHERE filtra filas y HAVING filtra grupos","No, nunca","Solo si no hay GROUP BY","Solo con JOIN"]],
+'s8-sub':[["¿Qué es una subconsulta?","Una consulta dentro de otra","Una tabla temporal en disco","Un índice","Un JOIN más rápido"],["¿Qué trae `WHERE precio > (SELECT AVG(precio) FROM productos)`?","Los productos más caros que el promedio","Solo el promedio","Los más baratos","Todos los productos"],["¿Dónde puede ir una subconsulta?","En WHERE, en FROM o en SELECT","Solo en WHERE","Solo en ORDER BY","Solo dentro de un JOIN"]],
+'s8-cte':[["¿Qué hace WITH?","Le da nombre a una consulta para usarla después","Crea una tabla permanente","Borra una tabla","Une dos bases de datos"],["¿Una CTE queda guardada en la base de datos?","No, solo existe durante esa consulta","Sí, para siempre","Solo si se llama temp","Solo en PostgreSQL"],["¿Cuál es la ventaja principal de una CTE?","Que las consultas largas se lean más fácil","Que la consulta siempre sea más rápida","Evitar escribir SELECT","Quitar duplicados"]],
+'s8-win':[["¿Qué diferencia a una función de ventana de GROUP BY?","No junta las filas en una sola","Solo funciona con texto","Borra filas","Siempre es más lenta"],["¿Qué hace `PARTITION BY categoria`?","Calcula por separado para cada categoría","Ordena por categoría","Filtra una sola categoría","Crea una tabla por categoría"],["Si dos valores empatan en el primer puesto, `RANK()` da…","1 y 1, y el siguiente es 3","1 y 2","1 y 1, y el siguiente es 2","Un error"]],
+'s8-pg':[["¿Qué es PostgreSQL?","Una base de datos profesional y gratuita","Un lenguaje de programación","Un editor de código","Un tipo de gráfica"],["¿Para qué sirve DBeaver?","Conectarte a bases de datos y escribir SQL","Programar en Python","Hacer dashboards","Controlar versiones"],["¿Por qué una empresa usaría PostgreSQL en vez de SQLite?","Aguanta muchos usuarios y muchos datos a la vez","Porque no usa SQL","Porque es un archivo más pequeño","Porque no necesita servidor"]],
+'s4-np':[["¿Qué da `np.array([1, 2, 3]) * 2`?","[2 4 6]","[1 2 3 1 2 3]","6","Un error"],["¿Cuál es la ventaja principal de NumPy?","Calcula sobre todos los números a la vez","Guarda texto mejor","Hace gráficas","Reemplaza a SQL"],["¿Qué hace `arr.mean()`?","Saca el promedio","Saca el mayor","Ordena","Cuenta los elementos"]],
+'s4-df':[["¿Qué es un DataFrame?","Una tabla con filas y columnas","Una sola columna","Un gráfico","Un archivo CSV"],["¿Qué devuelve `df['precio']`?","Una Series","Un DataFrame de una fila","Una lista de Python","Un número"],["¿Cómo se importa pandas normalmente?","import pandas as pd","import pd","from pandas import *all","include pandas"]],
+'s4-read':[["¿Qué muestra `df.head()`?","Las primeras 5 filas","Las últimas filas","Solo los nombres de las columnas","El promedio"],["¿Qué te dice `df.info()`?","Las columnas, sus tipos y los valores no nulos","Solo el número de filas","Las gráficas","Los duplicados"],["¿Qué es `df.shape`?","(filas, columnas)","Una función que cambia la forma de la tabla","Un dibujo de la tabla","El tipo de cada columna"]],
+'s4-filt':[["¿Qué devuelve `df[df['edad'] > 30]`?","Las filas con edad mayor a 30","La columna edad","Un solo True o False","El número 30"],["¿Qué símbolo significa 'y' entre condiciones en pandas?","&","and","&&","+"],["¿Qué hace `df.loc[filas, ['a', 'b']]`?","Elige esas filas y solo las columnas a y b","Borra las columnas a y b","Ordena por a y b","Cambia los nombres a y b"]],
+'s4-clean':[["¿Qué hace `df.isna().sum()`?","Cuenta los vacíos de cada columna","Suma todos los valores","Borra los vacíos","Rellena con ceros"],["¿Qué hace `drop_duplicates()`?","Quita filas repetidas","Quita columnas","Quita vacíos","Duplica la tabla"],["¿Qué hace `fillna(0)`?","Rellena los vacíos con 0","Borra las filas que tienen 0","Cuenta los ceros","Cambia todo a 0"]],
+'s4-agg':[["`df.groupby('ciudad')['venta'].sum()` equivale en SQL a…","SELECT ciudad, SUM(venta) … GROUP BY ciudad","SELECT SUM(ciudad)","ORDER BY ciudad","JOIN ciudad"],["¿Qué devuelve `.agg(['count', 'mean'])` después de un groupby?","El conteo y el promedio de cada grupo","Solo el conteo total","Una gráfica","Los datos sin cambios"],["¿Cómo ordenas el resultado de mayor a menor?","sort_values(ascending=False)","order_by(desc)","sort(desc=True)","reverse()"]],
+'s4-merge':[["¿A qué se parece `pd.merge` en SQL?","JOIN","GROUP BY","WHERE","UNION"],["Con `how='left'`, ¿qué filas se mantienen?","Todas las de la tabla de la izquierda","Solo las que coinciden","Todas las de la derecha","Ninguna"],["¿Qué indican `left_on` y `right_on`?","Las columnas que conectan cada tabla","El orden de las filas","Qué columnas borrar","Cómo se llama el resultado"]],
+'s4-fechas':[["¿Qué hace `pd.to_datetime`?","Convierte texto en fechas","Da la fecha de hoy","Borra fechas","Ordena por fecha"],["¿Cómo sacas el año de una columna de fechas?","df['fecha'].dt.year","df['fecha'].year()","df.year['fecha']","year(df)"],["¿Por qué conviertes a fecha antes de analizar?","Para poder agrupar y comparar por tiempo","Porque pandas no lee texto","Para que el archivo pese menos","No hace falta nunca"]],
+'s5-mpl':[["¿Qué función dibuja barras?","plt.bar","plt.plot","plt.scatter","plt.pie"],["¿Qué hace `plt.ylabel('Unidades')`?","Le pone nombre al eje vertical","Le pone el título","Cambia el color","Muestra la gráfica"],["¿Qué hace `plt.show()`?","Muestra la gráfica","La guarda en un archivo","La borra","Crea los datos"]],
+'s5-charts':[["Para ver cómo cambian las ventas mes a mes, ¿qué gráfica usas?","Líneas","Torta","Dispersión","Una tabla"],["Para comparar las ventas de 5 ciudades…","Barras","Dispersión","Líneas","Histograma"],["Para ver si la estatura se relaciona con el peso…","Dispersión","Barras","Torta","Líneas"]],
+'s5-bi':[["¿Qué es un dashboard?","Un tablero con varias gráficas e indicadores interactivos","Una tabla de Excel","Un tipo de base de datos","Un script de Python"],["¿Para qué sirve un filtro en un dashboard?","Para ver solo una parte de los datos, como una ciudad","Para borrar datos","Para cambiar los colores","Para exportar a PDF"],["¿Hay que programar mucho en Power BI?","No, casi todo se arma arrastrando","Sí, todo es código","Solo funciona con Python","Solo funciona con SQL"]],
+'s5-story':[["¿Con qué debe empezar un buen análisis?","Con una pregunta clara","Con muchas gráficas","Con el código","Con los datos sin limpiar"],["¿Qué debe acompañar cada hallazgo?","Una evidencia, como un número o una gráfica","Una opinión","Un chiste","El código completo"],["¿Cómo termina una buena historia con datos?","Con una conclusión o recomendación","Con preguntas sin responder","Con la tabla de datos completa","Con el código fuente"]],
+'s9-cent':[["¿Cuál es la mediana de 2, 3 y 100?","3","35","2","100"],["¿Qué medida se ve más afectada por un valor extremo?","La media","La mediana","La moda","Ninguna"],["¿Cuál es la moda de 1, 2, 2, 3?","2","1","2,5","3"]],
+'s9-disp':[["Una desviación estándar pequeña significa que los datos…","Están cerca del promedio","Están muy regados","Tienen errores","Son negativos"],["¿Qué es el percentil 50?","La mediana","El promedio","El valor máximo","La moda"],["Si quedaste en el percentil 90 de un examen…","Te fue mejor que al 90% de los demás","Sacaste 90 puntos","Respondiste bien el 90%","El 90% te superó"]],
+'s9-dist':[["¿Qué forma tiene una distribución normal?","De campana","De línea recta","De escalera","De U"],["¿Qué es un valor atípico?","Un dato muy alejado del resto","El promedio","Un dato vacío","Un dato duplicado"],["Antes de borrar un valor atípico, ¿qué haces?","Investigar si es un error o un caso real","Borrarlo siempre","Duplicarlo","Cambiarlo por 0"]],
+'s9-corr':[["¿Qué significa una correlación de 0,9?","Una relación positiva fuerte","Que una variable causa la otra","Que no hay relación","Una relación negativa fuerte"],["Una correlación de -0,8 indica que…","Cuando una sube, la otra tiende a bajar","No hay relación","Las dos suben juntas","Hay un error en los datos"],["Si A y B tienen correlación alta…","Se mueven juntas, pero eso no prueba que una cause la otra","A causa B","B causa A","Son la misma variable"]],
+'s10-excel':[["¿Para qué sirve una tabla dinámica?","Para resumir datos por categorías rápidamente","Para dibujar mapas","Para escribir macros","Para proteger el archivo"],["¿Qué hace BUSCARX?","Trae un dato de otra tabla según un valor","Suma con condiciones","Cuenta celdas vacías","Ordena columnas"],["Para sumar solo las ventas de Bogotá, ¿qué usas?","SUMAR.SI.CONJUNTO","BUSCARX","CONTAR","PROMEDIO"]],
+'s10-pbi':[["¿Qué es DAX?","El lenguaje de fórmulas de Power BI","Una base de datos","Un tipo de gráfica","Un archivo de Excel"],["Una medida en Power BI…","Se recalcula según los filtros que tengas activos","Es una columna fija","Es una tabla nueva","Es una imagen"],["¿Qué hace CALCULATE?","Calcula una medida aplicando filtros","Crea una tabla","Siempre borra los filtros","Importa datos"]],
+'s10-api':[["¿Qué significa el código 404?","Que no se encontró lo que pediste","Que todo salió bien","Que el servidor se cayó","Que no tienes internet"],["¿Qué hace `r.json()`?","Convierte la respuesta en datos de Python","Guarda un archivo","Envía datos","Cierra la conexión"],["¿Qué es una API?","Una forma de pedirle datos a otro sistema","Un lenguaje de programación","Una base de datos local","Un navegador"]],
+'s11-ml':[["Predecir el precio de una casa con datos de casas ya vendidas es…","Aprendizaje supervisado","Aprendizaje no supervisado","No es machine learning","Estadística descriptiva"],["Agrupar clientes sin saber los grupos de antemano es…","Aprendizaje no supervisado","Aprendizaje supervisado","Una regresión","Un dashboard"],["¿Qué necesita un modelo para aprender?","Datos que tengan patrones","Solo código","Un dashboard","Internet"]],
+'s11-reg':[["¿Para qué separas los datos en entrenamiento y prueba?","Para medir el modelo con datos que no ha visto","Para entrenar más rápido","Para tener dos modelos","Para borrar datos malos"],["Una regresión lineal predice…","Un número","Siempre una categoría","Grupos","Imágenes"],["¿Qué hace `.fit(X, y)`?","Entrena el modelo","Hace predicciones","Dibuja la recta","Limpia los datos"]],
+'s11-etl':[["¿Qué significa ETL?","Extraer, Transformar y Cargar","Editar, Tabular y Listar","Enviar, Tomar y Leer","Excel, Tablas y Links"],["¿En qué paso se limpian los datos?","Transformar","Extraer","Cargar","En ninguno"],["¿Quién se especializa en construir ETLs?","Un ingeniero de datos","Un diseñador gráfico","Un contador","Un community manager"]]
+};
+const WAIT=5*60*1000, MINC=60, MINR=80;
+const quizRun={};
+function topicObj(id){const st=stageOf(id);return st&&topicsOf(st).find(t=>t.id===id)}
+function canDom(id){const t=topicObj(id);if(!t||t.custom||t.opt)return true;if(QZ[id])return !!(g(id).quiz||{}).ok;return comments(id).some(c=>c.t.trim().length>=MINC)}
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\n/g,'<br>');
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const lockSvg='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
+const LBL={pend:'Pendiente',est:'Estudiando',dom:'Dominado'};
+const MOT=['¡Tú puedes!','Paso a paso se llega lejos','Hoy cuenta','Lo difícil hoy, fácil mañana','Un tema a la vez','Constancia > motivación','Tu yo del futuro te lo agradece'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={},db=null,base=null,mode='loading',view='home',curStage=null,addStage=null;
+const openSet=new Set(),busy={},dirty={};
+const LK='centro-estudio-v1';
+
+const g=id=>S[id]||{};
+const stat=id=>{const s=g(id).status||'pend';return s==='dom'&&!canDom(id)?'est':s};
+const vars=st=>`--c:${st.c};--s:${st.s};--d:${st.d}`;
+function topicsOf(st){
+  const t=st.topics.map(o=>Object.assign({id:st.id+'-'+o.k},o));
+  Object.keys(S).filter(id=>S[id]&&S[id].custom&&S[id].stage===st.id).sort((a,b)=>(S[a].at||0)-(S[b].at||0)).forEach(id=>t.push({id,n:S[id].name,custom:true}));
+  return t;
+}
+const stageOf=id=>R.find(st=>st.id===id)||R.find(st=>topicsOf(st).some(t=>t.id===id));
+function comments(id){const x=g(id),c=(x.comments||[]).slice();if(x.notes&&x.notes.trim())c.unshift({id:'old',t:x.notes,at:0});return c}
+const nTxt=(n,a,b)=>n?n+' '+(n>1?b:a):'';
+function hl(code,lang){
+  try{if(window.hljs){return lang&&hljs.getLanguage(lang)?hljs.highlight(code,{language:lang}).value:hljs.highlightAuto(code,['python','sql','bash']).value}}catch(e){}
+  return esc(code);
+}
+const lines=c=>Array.from({length:Math.max(1,c.split('\n').length)},(_,i)=>i+1).join('\n');
+const fmt=t=>t?new Date(t).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'nota anterior';
+function langOf(name){const m=(name||'').toLowerCase().match(/\.(\w+)$/);return m?({py:'python',sql:'sql',sh:'bash',js:'javascript',html:'xml',css:'css',json:'json'}[m[1]]||'python'):'python'}
+function win(file,code,lang,btns){return `<div class="win"><div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftab">${esc(file)}</span><span class="sp"></span>${btns}</div><div class="code"><div class="gut">${lines(code)}</div><pre><code>${hl(code,lang)}</code></pre></div></div>`}
+
+/* ---------- INICIO ---------- */
+function renderHome(){
+  const q=$('q').value.trim().toLowerCase();
+  let all=0,dom=0,est=0,next=null;
+  $('grid').innerHTML=R.map(st=>{
+    const ts=topicsOf(st),d=ts.filter(t=>stat(t.id)==='dom').length;
+    all+=ts.length;dom+=d;est+=ts.filter(t=>stat(t.id)==='est').length;
+    if(!next)next=ts.find(t=>stat(t.id)==='est')||null;
+    const vis=ts.filter(t=>{if(!q)return true;const x=g(t.id);return [t.n,t.e,...comments(t.id).map(c=>c.t),...(x.codes||[]).map(k=>k.name+' '+k.code),...(x.links||[]).map(l=>l.t+' '+l.u)].join(' ').toLowerCase().includes(q)});
+    if(q&&!vis.length)return '';
+    const p=ts.length?Math.round(d/ts.length*100):0,open=isOpen(st),done=isDone(st),i=R.indexOf(st);
+    const rq=req(st),rd=rq.filter(t=>stat(t.id)==='dom').length;
+    const state=done?'<span class="badge ok">Completado</span>':open?'<span class="badge now">Disponible</span>':`<span class="badge lk">${lockSvg} Bloqueado</span>`;
+    return `<article class="sc${open?'':' locked'}${done?' done':''}" style="${vars(st)}">
+      <div class="head"><span class="lv">Nivel ${lvl(st)}</span>${state}</div>
+      <div class="head"><span class="tag">${esc(st.name)}</span><span class="pc">${p}%</span></div>
+      <p class="why">${esc(st.why)}</p>
+      <div class="bar"><i style="width:${p}%"></i></div>
+      ${open?`<p class="need">${rd} de ${rq.length} temas obligatorios dominados${g('reto-'+st.id).done?' · reto superado':' · reto pendiente'}</p>`:`<p class="need">Se desbloquea cuando domines los temas obligatorios del Nivel ${i} y superes su reto.</p>`}
+      <ul class="tlist">${vis.map(t=>{const s=stat(t.id),x=g(t.id),n=comments(t.id).length+(x.codes||[]).length+(x.links||[]).length;return `<li><button class="trow ${s}" ${open?`data-go="${esc(t.id)}"`:'disabled'}><span class="ck ${s}" aria-label="${LBL[s]}"></span><span class="tn">${esc(t.n)}</span>${t.h?'<span class="chip h">Herramienta</span>':''}${t.opt?'<span class="chip o">Opcional</span>':''}${n?`<small>${n} guardado${n>1?'s':''}</small>`:''}</button></li>`}).join('')}</ul>
+      <button class="open" data-go="${st.id}">${open?'Abrir cuaderno →':'Ver qué trae este nivel'}</button>
+    </article>`}).join('')||'<p class="empty">No encontré nada con esa búsqueda.</p>';
+  next=null;
+  for(const st of R){if(!isOpen(st))break;next=req(st).find(t=>stat(t.id)==='est')||req(st).find(t=>stat(t.id)==='pend');if(next)break}
+  const p=all?Math.round(dom/all*100):0;
+  $('pct').textContent=p+'%';$('pbar').style.width=Math.max(p,2)+'%';
+  const qp=Object.keys(QZ).filter(id=>(g(id).quiz||{}).ok),q1=qp.filter(id=>g(id).quiz.tries===1).length;
+  $('counts').innerHTML=`<span><b>${dom}</b> dominados</span><span><b>${est}</b> estudiando</span><span><b>${all-dom-est}</b> pendientes</span><span><b>${qp.length}</b> quizzes aprobados${qp.length?` (${q1} al primer intento)`:''}</span>`;
+  $('focus').innerHTML=next?`<button class="vl" data-go="${esc(next.id)}">${esc(next.n)}</button>`:'<span class="vl">¡Ruta completa!</span>';
+}
+
+/* ---------- ETAPA ---------- */
+function showStage(sid,tid){
+  const st=R.find(s=>s.id===sid);if(!st){go('');return}
+  view='stage';curStage=sid;$('home').classList.add('hide');$('stage').classList.remove('hide');
+  if(tid)openSet.add(tid);
+  buildStage(st);
+  if(tid){const el=$('tp-'+tid);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}else scrollTo(0,0);
+}
+function buildStage(st){
+  const keep=collectDrafts();
+  const ts=topicsOf(st);
+  const open=isOpen(st);
+  const tabs=`<nav class="tabs" style="--c:${st.c}"><button class="home" data-go="">← Inicio</button>${R.map(s=>`<button data-go="${s.id}" style="--tc:${s.c};--ts:${s.s};--td:${s.d}" aria-current="${s.id===st.id}" title="${esc(s.name)}">${isOpen(s)?'':lockSvg} ${s.id===st.id?'Nivel '+lvl(s)+' · '+esc(s.name):'Nivel '+lvl(s)}</button>`).join('')}</nav>`;
+  const head=`<div class="shead" style="${vars(st)}"><div><span class="lv">Nivel ${lvl(st)} de ${R.length}</span><h2>${esc(st.name)}</h2><p>${esc(st.why)}</p></div><div><div class="pc" id="spc"></div><div class="bar"><i id="sbar"></i></div><div class="reto" style="margin-top:14px"><h4>Reto del nivel</h4>${esc(st.reto)}<div id="retobox"></div></div></div></div>`;
+  if(!open){
+    const prev=R[R.indexOf(st)-1];
+    $('stage').innerHTML=tabs+head+`<div class="lockbox" style="${vars(st)}"><div class="lkicon">${lockSvg}</div><h3>Este nivel está bloqueado</h3><p>Para abrirlo, domina todos los temas obligatorios del <b>Nivel ${lvl(prev)}: ${esc(prev.name)}</b> y marca su reto como superado. Mientras tanto, esto es lo que vas a aprender:</p><ul class="tlist">${ts.map(t=>`<li class="trow" style="cursor:default"><span class="ck"></span><span class="tn">${esc(t.n)}</span>${t.h?'<span class="chip h">Herramienta</span>':''}${t.opt?'<span class="chip o">Opcional</span>':''}</li>`).join('')}</ul><button class="open" data-go="${prev.id}">Ir al Nivel ${lvl(prev)} →</button></div>`;
+    fillStage();return;
+  }
+  const body=ts.map(t=>{const id=esc(t.id);return `<article class="tp${openSet.has(t.id)?' on':''}" id="tp-${id}" style="${vars(st)}">
+    <button class="th" data-tog="${id}" aria-expanded="${openSet.has(t.id)}"><span class="ck" id="ck-${id}"></span><h3>${esc(t.n)}</h3>${t.custom?'':t.opt?'<span class="chip o">Opcional</span>':'<span class="chip r">Obligatorio</span>'}${t.h?'<span class="chip h">Herramienta</span>':''}<small id="cnt-${id}"></small><span class="arr">›</span></button>
+    <div class="tb">
+      ${t.e?`<div class="pane"><span class="tag t-ex">Qué es</span><p>${esc(t.e)}</p></div>`:''}
+      <div class="pane quiz${t.e?'':' full'}"><span class="tag t-q">Ponte a prueba</span><p><b>${esc(t.q||'Explica este tema con tus propias palabras, como si se lo enseñaras a un amigo.')}</b></p><ul><li>Respóndelo en tus comentarios sin mirar el ejemplo.</li><li>Solo márcalo como dominado si puedes escribir un ejemplo tú solo.</li></ul></div>
+      ${t.x?`<div class="full">${win('ejemplo.'+({sql:'sql',bash:'sh',plaintext:'txt'}[t.l]||'py'),t.x.trim(),t.l,`<button data-copyex="${id}">Copiar</button>`)}</div>`:''}
+      ${t.custom||t.opt?'':`<div class="pane full qz" id="qz-${id}"></div>`}
+      <div class="full"><div class="seg" role="group" aria-label="Estado">${['pend','est','dom'].map(v=>`<button data-st="${id}" data-v="${v}" aria-pressed="false">${LBL[v]}</button>`).join('')}</div><p class="segnote" id="sn-${id}"></p></div>
+      <div class="pane full"><span class="tag t-cm">Mis comentarios</span><div class="cmts" id="cm-${id}"></div>
+        <textarea class="ta" id="cmi-${id}" placeholder="Lo que entendí, mis dudas, la respuesta a la pregunta…"></textarea>
+        <button class="btn" data-cadd="${id}">Comentar</button></div>
+      <div class="pane full"><span class="tag t-cd">Mi código</span><div class="codes" id="kd-${id}"></div>
+        <div class="kn"><input class="fn" id="kn-${id}" placeholder="nombre_del_archivo.py" aria-label="Nombre del archivo"></div>
+        <div class="win"><div class="wbar"><span class="dots"><i></i><i></i><i></i></span><span class="ftab" id="kt-${id}">nuevo.py</span></div>
+          <div class="ed"><div class="gut"><div id="kg-${id}">1</div></div><div class="area"><pre aria-hidden="true"><code id="kp-${id}"></code></pre><textarea id="ke-${id}" data-ed="${id}" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="# Escribe tu código aquí" aria-label="Editor de código"></textarea></div></div></div>
+        <div class="row"><button class="btn" data-ksave="${id}">Guardar código</button><button class="btn alt hide" id="kc-${id}" data-kcancel="${id}">Cancelar edición</button></div></div>
+      <div class="pane full"><span class="tag t-ln">Videos y links</span>
+        <form class="lf" data-lform="${id}"><input id="lt-${id}" placeholder="Título del video" aria-label="Título del link"><input id="lu-${id}" placeholder="Pega el link de YouTube o la página" aria-label="Link" inputmode="url"><button class="btn" type="submit">Guardar</button></form>
+        <ul class="ll" id="ll-${id}"></ul></div>
+      ${t.custom?`<button class="tdel full" data-tdel="${id}">Borrar este tema</button>`:''}
+    </div></article>`}).join('');
+  $('stage').innerHTML=tabs+head+`<div class="tops">${body}<button class="add" data-add="${st.id}" style="${vars(st)}">+ Agregar un tema propio</button></div>`;
+  fillStage();restoreDrafts(keep);
+}
+function fillStage(){
+  const st=R.find(s=>s.id===curStage);if(!st)return;
+  const ts=topicsOf(st),open=isOpen(st),locked=!!$('stage').querySelector('.lockbox');
+  if(open===locked||(open&&(ts.some(t=>!$('tp-'+t.id))||document.querySelectorAll('#stage .tp').length!==ts.length))){buildStage(st);return}
+  const rq=req(st),d=rq.filter(t=>stat(t.id)==='dom').length,p=rq.length?Math.round(d/rq.length*100):0;
+  $('spc').textContent=`${d} de ${rq.length} obligatorios dominados · ${p}%`;$('sbar').style.width=Math.max(p,2)+'%';
+  fillReto(st,open);
+  if(!open)return;
+  ts.forEach(t=>fillTopic(t.id));
+}
+function fillTopic(id){
+  const x=g(id),s=stat(id),cm=comments(id),ks=x.codes||[],ls=x.links||[];
+  $('ck-'+id).className='ck '+s;
+  $('cnt-'+id).textContent=[LBL[s],nTxt(cm.length,'comentario','comentarios'),nTxt(ks.length,'código','códigos'),nTxt(ls.length,'link','links')].filter(Boolean).join(' · ');
+  const cd=canDom(id);
+  document.querySelectorAll(`[data-st="${CSS.escape(id)}"]`).forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===s));if(b.dataset.v==='dom'){b.disabled=!cd;b.classList.toggle('lockd',!cd)}});
+  const t=topicObj(id);
+  $('sn-'+id).textContent=cd?'':QZ[id]?'Para marcarlo como dominado tienes que aprobar el quiz.':`Para marcarlo como dominado, responde la pregunta de "Ponte a prueba" en tus comentarios (mínimo ${MINC} caracteres).`;
+  if($('qz-'+id)&&!quizRun[id])fillQuiz(id);
+  $('cm-'+id).innerHTML=cm.length?cm.map(c=>`<div class="cm"><p>${esc(c.t)}</p><time>${esc(fmt(c.at))}</time><button class="x" data-crm="${esc(id)}" data-c="${esc(c.id)}" aria-label="Borrar comentario">×</button></div>`).join(''):'<p class="empty" style="margin:0">Aún no hay comentarios. Escribe lo que vas entendiendo.</p>';
+  $('kd-'+id).innerHTML=ks.map(k=>win(k.name||'codigo.py',k.code,langOf(k.name),`<button data-kcopy="${esc(id)}" data-k="${esc(k.id)}">Copiar</button><button data-kedit="${esc(id)}" data-k="${esc(k.id)}">Editar</button><button data-krm="${esc(id)}" data-k="${esc(k.id)}">Borrar</button>`)).join('');
+  $('ll-'+id).innerHTML=ls.map((l,i)=>{const yt=/youtu\.?be/i.test(l.u),ok=/^https:\/\//i.test(l.u);return `<li><span class="lk${yt?'':' w'}">${yt?'Video':'Web'}</span>${ok?`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t||l.u)}</a>`:`<span>${esc(l.t||l.u)}</span>`}<button class="x" data-lrm="${esc(id)}" data-i="${i}" aria-label="Quitar link">×</button></li>`}).join('');
+}
+/* ---------- quizzes ---------- */
+function fillQuiz(id){
+  const el=$('qz-'+id);if(!el)return;const q=g(id).quiz||{},L=QZ[id];
+  if(!L){const ok=canDom(id);el.innerHTML=`<span class="tag t-q">Prueba para dominar</span><p>Este tema no tiene quiz: demuestra que lo entiendes respondiendo la pregunta de "Ponte a prueba" en tus comentarios, con tus propias palabras (mínimo ${MINC} caracteres).</p><p class="qstate ${ok?'ok':''}">${ok?'✓ Ya respondiste. Puedes marcarlo como dominado.':'Aún no hay una respuesta suficiente en tus comentarios.'}</p>`;return}
+  if(q.ok){el.innerHTML=`<span class="tag t-ok">Quiz aprobado</span><p class="qstate ok">✓ Aprobado el ${esc(fmt(q.okAt))} · ${q.tries===1?'al primer intento':'en el intento '+q.tries}</p><button class="btn alt" data-qstart="${esc(id)}" data-p="1">Practicar otra vez</button>`;return}
+  const left=(q.last||0)+WAIT-Date.now();
+  if(q.tries&&left>0){el.innerHTML=`<span class="tag t-q">Quiz para dominar</span><p class="qstate bad">Sacaste ${q.score||0} de ${L.length}. Repasa la explicación, el ejemplo y tus notas, y piensa en qué te equivocaste.</p><p>Podrás intentarlo de nuevo en ${Math.ceil(left/60000)} min.</p>`;return}
+  el.innerHTML=`<span class="tag t-q">Quiz para dominar</span><p>${L.length} preguntas. Necesitas <b>${L.length} de ${L.length}</b>. Sin IA, sin buscar y sin mirar el ejemplo: piensa cada respuesta.</p>${q.tries?`<p class="qstate">Intentos hasta ahora: ${q.tries}</p>`:''}<button class="btn" data-qstart="${esc(id)}">Empezar quiz</button>`;
+}
+function startQuiz(id,practice){
+  quizRun[id]={practice,qs:shuffle(QZ[id]).map(q=>({q:q[0],o:shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})))}))};
+  const r=quizRun[id],el=$('qz-'+id);
+  el.innerHTML=`<span class="tag t-q">${practice?'Práctica':'Quiz para dominar'}</span>${r.qs.map((q,i)=>`<fieldset class="qq"><legend><b>${i+1}.</b> ${md(q.q)}</legend>${q.o.map((o,j)=>`<label class="qo"><input type="radio" name="qr-${esc(id)}-${i}" value="${j}"> <span>${md(o.t)}</span></label>`).join('')}</fieldset>`).join('')}<div class="row"><button class="btn" data-qsend="${esc(id)}">Enviar respuestas</button><button class="btn alt" data-qcancel="${esc(id)}">Cancelar</button></div>`;
+  el.scrollIntoView({block:'start',behavior:'smooth'});
+}
+function sendQuiz(id){
+  const r=quizRun[id],el=$('qz-'+id);if(!r)return;
+  const picks=r.qs.map((q,i)=>{const c=el.querySelector(`input[name="qr-${CSS.escape(id)}-${i}"]:checked`);return c?+c.value:-1});
+  if(picks.includes(-1)){toast('Responde todas las preguntas');return}
+  const score=picks.filter((p,i)=>r.qs[i].o[p].ok).length,total=r.qs.length;
+  if(r.practice){
+    el.querySelectorAll('fieldset.qq').forEach((f,i)=>f.querySelectorAll('label.qo').forEach((l,j)=>{l.classList.toggle('right',r.qs[i].o[j].ok);l.classList.toggle('wrong',j===picks[i]&&!r.qs[i].o[j].ok)}));
+    el.querySelector('.row').innerHTML=`<p class="qstate ${score===total?'ok':'bad'}">Práctica: ${score} de ${total}</p><button class="btn alt" data-qcancel="${esc(id)}">Cerrar</button>`;
+    return;
+  }
+  delete quizRun[id];
+  const q=g(id).quiz||{},tries=(q.tries||0)+1;
+  if(score===total){put(id,{quiz:{ok:true,okAt:Date.now(),tries,last:Date.now(),score}});toast('¡Quiz aprobado! Ya puedes marcarlo como dominado')}
+  else{put(id,{quiz:{ok:false,tries,last:Date.now(),score}});toast(`${score} de ${total}. Repasa y vuelve en 5 minutos`)}
+  fillQuiz(id);
+}
+setInterval(()=>{if(view==='stage')document.querySelectorAll('.qz').forEach(e=>{const id=e.id.slice(3);if(!quizRun[id])fillQuiz(id)})},30000);
+
+/* ---------- reto ---------- */
+const RLANG={s3:'sql',s8:'sql',s6:'plaintext',s10:'plaintext',s5:'python'};
+function fillReto(st,open){
+  const box=$('retobox');if(!box)return;
+  const r=g('reto-'+st.id),rq=req(st),miss=rq.filter(t=>stat(t.id)!=='dom').length;
+  const state=!open?'lock':r.done?'done:'+(r.at||0):miss?'wait:'+miss:'ready';
+  if(box.dataset.state===state)return;box.dataset.state=state;
+  if(state==='lock'){box.innerHTML='<p class="rnote">Se activa cuando desbloquees este nivel.</p>';return}
+  if(r.done){box.innerHTML=`<p class="qstate ok">✓ Entregado el ${esc(fmt(r.at))}</p>${r.sub?win('mi_reto.'+({sql:'sql',plaintext:'txt'}[RLANG[st.id]]||'py'),r.sub,RLANG[st.id]||'python',''):''}<button class="btn alt" data-rundo="${st.id}">Retirar entrega</button>`;return}
+  if(miss){box.innerHTML=`<p class="rnote">El reto se activa cuando domines todos los temas obligatorios de este nivel. Te faltan <b>${miss}</b>.</p>`;return}
+  box.innerHTML=`<p class="rnote">Pega aquí tu solución: tu código o tu explicación (mínimo ${MINR} caracteres). Hazlo tú, sin IA.</p><textarea class="ta mono" id="rsub-${st.id}" placeholder="# Mi solución"></textarea><button class="btn" data-rsend="${st.id}">Entregar reto</button>`;
+}
+function syncEd(id){
+  const ta=$('ke-'+id);if(!ta)return;const v=ta.value;
+  $('kp-'+id).innerHTML=hl(v+'\n ',langOf($('kn-'+id).value));
+  $('kg-'+id).textContent=lines(v);
+  $('kt-'+id).textContent=$('kn-'+id).value.trim()||'nuevo.py';
+}
+
+/* ---------- guardado ---------- */
+function put(id,patch){S[id]=Object.assign({},g(id),patch);save(id);checkUnlocks();refresh()}
+function checkUnlocks(){
+  R.forEach((st,i)=>{if(i===0||g('lv-'+st.id).open)return;if(isDone(R[i-1])){S['lv-'+st.id]={open:true,at:Date.now()};save('lv-'+st.id);toast(`¡Desbloqueaste el Nivel ${i+1}: ${st.name}!`)}});
+}
+function save(id){
+  if(mode==='local'){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}return}
+  if(mode!=='db'){toast('Espera a que cargue tu cuaderno');return}
+  if(busy[id]){dirty[id]=1;return}
+  busy[id]=1;const v=S[id];
+  const p=v==null?db.doc(base+'/'+id).delete():db.doc(base+'/'+id).set(v);
+  Promise.resolve(p).then(null,()=>toast('No se pudo guardar. Revisa tu conexión.')).finally(()=>{busy[id]=0;if(dirty[id]){dirty[id]=0;save(id)}});
+}
+function refresh(){if(view==='home')renderHome();else fillStage()}
+let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1800)}
+function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast('Copiado'),()=>toast('No se pudo copiar'))}catch(e){toast('No se pudo copiar')}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- borradores (sobreviven a una recarga) ---------- */
+function collectDrafts(){const d={};document.querySelectorAll('#stage textarea,#stage input[id]').forEach(e=>{if(e.type!=='checkbox'&&e.value)d[e.id]=e.value});document.querySelectorAll('[data-editing]').forEach(e=>{d['@'+e.id]=e.dataset.editing});return d}
+function restoreDrafts(d){if(!d)return;for(const k in d){if(k[0]==='@'){const e=$(k.slice(1));if(e){e.dataset.editing=d[k];const c=$('kc-'+e.dataset.ed);if(c)c.classList.remove('hide')}continue}const e=$(k);if(e&&!e.value)e.value=d[k]}document.querySelectorAll('[data-ed]').forEach(t=>syncEd(t.dataset.ed))}
+
+/* ---------- navegación ---------- */
+function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(!h){view='home';curStage=null;$('stage').classList.add('hide');$('home').classList.remove('hide');renderHome();return}
+  const st=stageOf(h);if(!st){go('');return}
+  showStage(st.id,h===st.id?null:h);
+}
+addEventListener('hashchange',route);
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const D=t.dataset;
+  if('go' in D){go(D.go);return}
+  if(D.tog){const el=$('tp-'+D.tog),on=!el.classList.contains('on');el.classList.toggle('on',on);t.setAttribute('aria-expanded',on);on?openSet.add(D.tog):openSet.delete(D.tog);return}
+  if(D.st){if(D.v==='dom'&&!canDom(D.st))return;put(D.st,{status:D.v});if(D.v==='dom')toast('¡Tema dominado!');return}
+  if(D.qstart){const p=!!D.p,q=g(D.qstart).quiz||{};if(!p&&q.tries&&(q.last||0)+WAIT>Date.now()){fillQuiz(D.qstart);return}startQuiz(D.qstart,p);return}
+  if(D.qsend){sendQuiz(D.qsend);return}
+  if(D.qcancel){delete quizRun[D.qcancel];fillQuiz(D.qcancel);return}
+  if(D.rsend){const ta=$('rsub-'+D.rsend),v=ta.value.trim();if(v.length<MINR){toast(`Tu entrega necesita al menos ${MINR} caracteres`);return}toast('¡Reto entregado!');put('reto-'+D.rsend,{done:true,sub:v,at:Date.now()});return}
+  if(D.rundo){put('reto-'+D.rundo,{done:false});return}
+  if(D.cadd){const ta=$('cmi-'+D.cadd),v=ta.value.trim();if(!v)return;put(D.cadd,{comments:(g(D.cadd).comments||[]).concat({id:uid(),t:v,at:Date.now()})});ta.value='';return}
+  if(D.crm){if(D.c==='old')put(D.crm,{notes:''});else put(D.crm,{comments:(g(D.crm).comments||[]).filter(c=>c.id!==D.c)});return}
+  if(D.copyex){const st=stageOf(D.copyex),tp=topicsOf(st).find(x=>x.id===D.copyex);if(tp&&tp.x)copy(tp.x.trim());return}
+  if(D.kcopy){const k=(g(D.kcopy).codes||[]).find(k=>k.id===D.k);if(k)copy(k.code);return}
+  if(D.krm){put(D.krm,{codes:(g(D.krm).codes||[]).filter(k=>k.id!==D.k)});return}
+  if(D.kedit){const k=(g(D.kedit).codes||[]).find(k=>k.id===D.k);if(!k)return;const ta=$('ke-'+D.kedit);ta.value=k.code;ta.dataset.editing=k.id;$('kn-'+D.kedit).value=k.name||'';$('kc-'+D.kedit).classList.remove('hide');syncEd(D.kedit);ta.focus();ta.scrollIntoView({block:'center'});return}
+  if(D.kcancel){clearEd(D.kcancel);return}
+  if(D.ksave){const id=D.ksave,ta=$('ke-'+id),code=ta.value.replace(/\s+$/,'');if(!code.trim()){toast('Escribe algo de código primero');return}
+    let name=$('kn-'+id).value.trim()||'codigo.py';const ks=(g(id).codes||[]).slice(),ed=ta.dataset.editing,i=ks.findIndex(k=>k.id===ed);
+    if(i>=0)ks[i]=Object.assign({},ks[i],{name,code,at:Date.now()});else ks.push({id:uid(),name,code,at:Date.now()});
+    put(id,{codes:ks});clearEd(id);toast('Código guardado');return}
+  if(D.lrm){const ls=(g(D.lrm).links||[]).slice();ls.splice(+D.i,1);put(D.lrm,{links:ls});return}
+  if(D.add){addStage=D.add;$('aftitle').textContent='Nuevo tema en '+R.find(s=>s.id===addStage).name;$('an').value='';$('addf').classList.remove('hide');$('an').focus();return}
+  if(D.tdel){const id=D.tdel;openSet.delete(id);S[id]=null;save(id);delete S[id];refresh();return}
+});
+function clearEd(id){const ta=$('ke-'+id);ta.value='';delete ta.dataset.editing;$('kn-'+id).value='';$('kc-'+id).classList.add('hide');syncEd(id)}
+document.addEventListener('change',e=>{if(e.target.dataset.reto){if(e.target.checked)toast('¡Reto superado!');put('reto-'+e.target.dataset.reto,{done:e.target.checked})}});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-lform]');if(!f)return;e.preventDefault();const id=f.dataset.lform;let u=$('lu-'+id).value.trim();if(!u)return;
+  if(/^http:\/\//i.test(u))u='https://'+u.slice(7);if(!/^https:\/\//i.test(u))u='https://'+u;
+  put(id,{links:(g(id).links||[]).concat({t:$('lt-'+id).value.trim(),u})});$('lt-'+id).value='';$('lu-'+id).value=''});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.ed)syncEd(t.dataset.ed);else if(t.id&&t.id.startsWith('kn-'))syncEd(t.id.slice(3))});
+document.addEventListener('scroll',e=>{const t=e.target;if(t.dataset&&t.dataset.ed){const id=t.dataset.ed;const p=$('kp-'+id).parentElement;p.scrollTop=t.scrollTop;p.scrollLeft=t.scrollLeft;$('kg-'+id).style.transform=`translateY(${-t.scrollTop}px)`}},true);
+document.addEventListener('keydown',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.ed&&e.key==='Tab'&&!e.shiftKey){e.preventDefault();t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');syncEd(t.dataset.ed);return}
+  if(t.dataset&&t.dataset.ed&&e.key==='Enter'){const before=t.value.slice(0,t.selectionStart),line=before.split('\n').pop(),ind=(line.match(/^\s*/)||[''])[0]+(/:\s*$/.test(line)?'    ':'');e.preventDefault();t.setRangeText('\n'+ind,t.selectionStart,t.selectionEnd,'end');syncEd(t.dataset.ed);return}
+  if(e.key==='Escape'&&!$('addf').classList.contains('hide'))$('addf').classList.add('hide');
+});
+$('q').addEventListener('input',renderHome);
+$('af').addEventListener('submit',e=>{e.preventDefault();const n=$('an').value.trim();if(!n)return;const id='c'+Date.now();put(id,{custom:true,stage:addStage,name:n,at:Date.now(),status:'pend'});$('addf').classList.add('hide');openSet.add(id);go(id)});
+$('acancel').onclick=()=>$('addf').classList.add('hide');
+
+/* ---------- arranque ---------- */
+const now=new Date();
+$('today').textContent=now.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+$('moti').textContent=MOT[(now.getDate()+now.getMonth())%MOT.length];
+function start(hot){
+  route();
+  if(hot&&hot.d){if(hot.o)hot.o.forEach(x=>openSet.add(x));if(view==='stage'){buildStage(R.find(s=>s.id===curStage))}restoreDrafts(hot.d)}
+  window.claude?.hot?.snapshot?.(()=>({d:collectDrafts(),o:[...openSet]}));
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+(async()=>{
+  try{
+    const c=window.claude;if(!c||!c.use)return;
+    const dk=await c.use('desktop');const ins=dk&&dk.install;if(!ins||dk.fs)return;
+    const b=$('inst');
+    const upd=async()=>{const s=await ins.state();if(s==='available'){b.textContent='Instalar como app';b.classList.remove('hide')}else if(s==='installed'&&ins.open){b.textContent='Abrir la app';b.classList.remove('hide')}else b.classList.add('hide')};
+    b.onclick=async()=>{try{const s=await ins.state();if(s==='installed'&&ins.open)await ins.open();else{await ins.request();await upd()}}catch(e){toast('No se pudo instalar desde aquí')}};
+    await upd();
+  }catch(e){}
+})();
+function goLocal(why){mode='local';try{S=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){S={}}$('msg').textContent=why;refresh()}
+(async()=>{
+  try{
+    const c=window.claude;if(!c||!c.use){goLocal('Guardando solo en este navegador.');return}
+    const d=await c.use('db'),u=await c.use('user');
+    if(!d||!u){goLocal('Guardando solo en este navegador (inicia sesión para guardar en tu cuenta).');return}
+    db=d;base='data/users/'+(await u.id());
+    const t=setTimeout(()=>{if(mode==='loading')$('msg').textContent='Tu cuaderno está tardando en cargar. Revisa tu conexión.'},10000);
+    db.collection(base).onSnapshot(snap=>{
+      clearTimeout(t);
+      const n={};snap.docs.forEach(s=>{n[s.id]=s.data()});
+      for(const k in S){if(busy[k]||dirty[k])n[k]=S[k]}
+      S=n;
+      if(mode==='loading'){mode='db';$('msg').textContent='Todo se guarda solo en tu cuenta.'}
+      refresh();
+    },()=>{clearTimeout(t);$('msg').textContent='No pude cargar tu cuaderno. Recarga la página.'});
+  }catch(e){goLocal('Guardando solo en este navegador.')}
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Entorno virtual (cada quien lo crea con pip install -r requirements.txt)
+.venv/
+
+# Mis datos personales: no se suben
+estudio.db
+estudio.db-journal
+error.log
+
+# Archivos que Python genera solo
+__pycache__/
+*.pyc
+
+# Configuración local del editor / Claude
+.claude/
+.vscode/
