@@ -1,3 +1,5 @@
+<p align="center"><img src="static/logo.png" width="160" alt="Logo de Mi centro de estudio"></p>
+
 # Mi centro de estudio
 
 App de escritorio para aprender programación y análisis de datos por niveles: Python, archivos, SQL, pandas, visualización, estadística y un proyecto de portafolio.
@@ -42,24 +44,22 @@ La primera vez se crea `estudio.db` sola.
 
 Si la app no abre con doble clic, revisa el archivo `error.log` que aparece en la carpeta.
 
-### Acceso directo en el escritorio, con ícono
+### Accesos directos: menú Inicio, barra de tareas y arranque automático
 
-1. Clic derecho sobre `iniciar.bat` → **Mostrar más opciones** → **Crear acceso directo**.
-2. Arrastra el acceso directo al escritorio y cámbiale el nombre a "Mi centro de estudio".
-3. Clic derecho sobre el acceso directo → **Propiedades** → **Cambiar icono…** → **Examinar…** → elige `static\icono.ico` de esta carpeta.
-4. En esa misma ventana, en **Ejecutar**, elige **Minimizada**, para que no se vea la ventana negra un instante.
-
-### Que se abra sola al prender el PC (en segundo plano)
-
-Corre esto una vez, desde la carpeta del proyecto:
+Corre esto una vez, desde la carpeta del proyecto (y otra vez si mueves la carpeta):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\crear_inicio.ps1
+powershell -ExecutionPolicy Bypass -File .\crear_accesos.ps1
 ```
 
-Eso crea un acceso directo en la carpeta de Inicio de Windows. Cada vez que prendas el PC, la app se abre **minimizada** en la barra de tareas, y la abres con un clic cuando quieras estudiar.
+Eso crea dos accesos directos con el logo:
 
-Para quitarlo: `Win + R`, escribe `shell:startup` y borra «Mi centro de estudio».
+- **En el menú Inicio.** Para tenerla en la barra de tareas: abre Inicio, busca «Mi centro de estudio», clic derecho → **Anclar a la barra de tareas**.
+- **En la carpeta Inicio de Windows.** Cada vez que prendas el PC, la app se abre **minimizada** en la barra de tareas.
+
+Los dos usan el mismo «ID de app» que `escritorio.py`. Por eso el ícono anclado y la ventana abierta se ven como un solo botón en la barra.
+
+Para que no se abra sola al prender el PC: `Win + R`, escribe `shell:startup` y borra «Mi centro de estudio».
 
 ---
 
@@ -76,7 +76,7 @@ mi-centro-estudio/
 ├── estadisticas.py     ← consultas SQL de "Mis estadísticas"
 ├── escritorio.py       ← abre la ventana de escritorio con pywebview
 ├── iniciar.bat         ← doble clic para abrir la app
-├── crear_inicio.ps1    ← hace que la app se abra sola al prender el PC
+├── crear_accesos.ps1   ← accesos directos (menú Inicio y arranque automático)
 ├── requirements.txt    ← librerías que hay que instalar
 ├── templates/
 │   └── index.html      ← la página (Flask la entrega)
@@ -86,7 +86,9 @@ mi-centro-estudio/
 │   ├── js/app.js       ← la lógica de la interfaz (habla con la API con fetch)
 │   ├── fonts/          ← Fredoka, Nunito y JetBrains Mono (sin internet)
 │   ├── vendor/         ← highlight.js (colores del código)
-│   └── icono.ico
+│   ├── logo.svg        ← el logo (dibujo original)
+│   ├── logo.png
+│   └── icono.ico       ← el logo en todos los tamaños que usa Windows
 ├── tests/test_app.py   ← pruebas automáticas
 └── estudio.db          ← tus datos (se crea sola y NO se sube a Git)
 ```

@@ -14,13 +14,25 @@ import traceback
 from pathlib import Path
 
 CARPETA = Path(__file__).resolve().parent
+ICONO = CARPETA / "static" / "icono.ico"
+
+# El "nombre de app" que usa Windows para agrupar ventanas en la barra de tareas.
+# Sin esto, Windows cree que la ventana es "Python" y muestra el ícono de Python.
+# El acceso directo que crea crear_accesos.ps1 usa este mismo nombre, por eso
+# al anclarlo a la barra, el ícono anclado y la ventana abierta son el mismo botón.
+ID_APP = "Johan.MiCentroDeEstudio"
 
 
 def main():
+    import ctypes
+
     import webview
     from werkzeug.serving import make_server
 
     from app import crear_app
+
+    # Tiene que ir ANTES de crear la ventana.
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(ID_APP)
 
     # Puerto 0 = "dame cualquier puerto libre". Así nunca choca con otro programa.
     servidor = make_server("127.0.0.1", 0, crear_app())
@@ -38,10 +50,10 @@ def main():
         background_color="#FFFDF9",  # el mismo color de fondo de la app (nada oscuro)
         # "python escritorio.py --minimizada" abre la app en segundo plano:
         # queda en la barra de tareas y la abres con un clic cuando quieras.
-        # Lo usa el acceso directo de Inicio de Windows (crear_inicio.ps1).
+        # Lo usa el acceso directo de Inicio de Windows (crear_accesos.ps1).
         minimized="--minimizada" in sys.argv,
     )
-    webview.start()
+    webview.start(icon=str(ICONO))  # el logo en la ventana y en la barra de tareas
 
 
 if __name__ == "__main__":
